@@ -106,6 +106,30 @@
     "description": "Scarica video e audio da centinaia di siti",
     "title": "VidBee"
   },
+  "book": {
+    "title": "Book Generator",
+    "description": "Transform a YouTube transcript into an illustrated book using AI.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Book title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Book",
+    "generating": "Generating…",
+    "generationStarted": "Book generation started",
+    "generationFailed": "Failed to start book generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your book…",
+    "completed": "Book generated!",
+    "completedMessage": "Your illustrated book has been generated successfully. Pages are saved on the server.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "structuring": "Structuring into concept pages",
+      "verifying": "Verifying completeness",
+      "generatingImages": "Generating page illustrations",
+      "assembling": "Assembling book"
+    }
+  },
   "download": {
     "active": "Attivo",
     "all": "Tutto",
@@ -183,6 +207,14 @@
     "unknownQuality": "Qualità sconosciuta",
     "unknownSize": "Dimensione sconosciuta",
     "urlPlaceholder": "https://www.youtube.com/watch?v=...",
+    "transcript": "Transcript",
+    "transcriptDescription": "Download subtitles and captions only (no video or audio)",
+    "generateBook": "Generate Book",
+    "generateBookDescription": "Transform the transcript into an illustrated book (PDF) using AI",
+    "bookGenerating": "Generating book…",
+    "bookCompleted": "Book generated successfully!",
+    "bookFailed": "Book generation failed",
+    "bookProgress": "{{current}}/{{total}} — {{message}}",
     "video": "Video",
     "videoInfo": "Informazioni Video",
     "videoInfoUpdated": "Informazioni video aggiornate",
@@ -306,13 +338,61 @@
     },
     "title": "Cronologia Download"
   },
+  "infographic": {
+    "title": "Infographic Generator",
+    "description": "Generate a visual infographic summary from a YouTube video.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Infographic title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Infographic",
+    "generating": "Generating…",
+    "generationStarted": "Infographic generation started",
+    "generationFailed": "Failed to start infographic generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your infographic…",
+    "completed": "Infographic generated!",
+    "completedMessage": "Your infographic summary is ready.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "summarizing": "Summarizing key points",
+      "generatingImage": "Generating infographic image"
+    }
+  },
+  "markdown": {
+    "title": "Markdown Generator",
+    "description": "Transform a YouTube transcript into a clean, corrected Markdown document.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Document title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Markdown",
+    "generating": "Generating…",
+    "generationStarted": "Markdown generation started",
+    "generationFailed": "Failed to start markdown generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your document…",
+    "completed": "Markdown generated!",
+    "completedMessage": "Your corrected Markdown document is ready.",
+    "failed": "Generation failed",
+    "copyMarkdown": "Copy Markdown",
+    "copied": "Copied!",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "generating": "Correcting and structuring"
+    }
+  },
   "menu": {
     "about": "Informazioni",
+    "book": "Book",
     "download": "Scarica",
+    "infographic": "Infographic",
+    "markdown": "Markdown",
     "playlist": "Scarica Playlist",
+    "preferences": "Preferenze",
     "rss": "RSS",
     "subscriptions": "Abbonamenti",
-    "preferences": "Preferenze",
     "supportedSites": "Siti Supportati",
     "theme": "Tema:"
   },
@@ -486,6 +566,91 @@
     },
     "video": "Preferenze Video"
   },
+  "sites": {
+    "homeInlineDescription": "Supporta {{sites}} e altro.",
+    "moreDescription": "La lista completa yt-dlp viene aggiornata costantemente dalla comunità.",
+    "moreTitle": "Hai bisogno di un altro sito?",
+    "openFullList": "Apri lista completa siti supportati",
+    "pageDescription": "VidBee usa yt-dlp sotto il cofano per raggiungere centinaia di fonti.",
+    "pageIntro": "Ecco i servizi principali da cui le persone scaricano più spesso.",
+    "pageTitle": "Siti Supportati",
+    "popular": {
+      "bandcamp": {
+        "description": "Album di artisti indipendenti e uscite della comunità.",
+        "label": "Bandcamp"
+      },
+      "dailymotion": {
+        "description": "Notizie globali, sport e clip di intrattenimento.",
+        "label": "Dailymotion"
+      },
+      "facebook": {
+        "description": "Video di feed, Watch e Reels da pagine pubbliche.",
+        "label": "Facebook"
+      },
+      "instagram": {
+        "description": "Contenuto di feed, Stories, Reels e Highlights.",
+        "label": "Instagram"
+      },
+      "kick": {
+        "description": "Stream live e replay di creatori sulla piattaforma Kick.",
+        "label": "Kick"
+      },
+      "linkedin": {
+        "description": "Talk professionali, webinar e video di apprendimento.",
+        "label": "LinkedIn"
+      },
+      "mixcloud": {
+        "description": "Mix DJ, programmi radio e audio long-form.",
+        "label": "Mixcloud"
+      },
+      "niconico": {
+        "description": "Animazione giapponese, musica e archivio di trasmissioni live.",
+        "label": "Niconico"
+      },
+      "pinterest": {
+        "description": "Pin di idee, Reels tutorial e video di ispirazione lifestyle.",
+        "label": "Pinterest"
+      },
+      "reddit": {
+        "description": "Clip incorporati e video ospitati dalle comunità.",
+        "label": "Reddit"
+      },
+      "soundcloud": {
+        "description": "Traccia musicali, playlist e set DJ.",
+        "label": "SoundCloud"
+      },
+      "tiktok": {
+        "description": "Video brevi mobili, effetti e stream live.",
+        "label": "TikTok"
+      },
+      "tumblr": {
+        "description": "Media brevi creativi e montaggi di fan.",
+        "label": "Tumblr"
+      },
+      "twitch": {
+        "description": "Stream live di gaming, musica e IRL e VOD.",
+        "label": "Twitch"
+      },
+      "twitter": {
+        "description": "Post di timeline, registrazioni Spaces e trasmissioni.",
+        "label": "X (Twitter)"
+      },
+      "vimeo": {
+        "description": "Hosting video di alta qualità per creatori e aziende.",
+        "label": "Vimeo"
+      },
+      "youtube": {
+        "description": "Video long-form e livestream da creatori di tutto il mondo.",
+        "label": "YouTube"
+      },
+      "youtubemusic": {
+        "description": "Video musicali ufficiali, album e performance live.",
+        "label": "YouTube Music"
+      }
+    },
+    "popularSection": "Piattaforme principali",
+    "viewAll": "Visualizza tutti i siti supportati"
+  },
   "subscriptions": {
     "title": "Abbonamenti",
     "subtitle": "{{count}} abbonamento{{count, plural, one {} other {s}}}",
@@ -596,90 +761,5 @@
       "openDocs": "Apri la documentazione RSSHub",
       "hint": "Non hai l'URL del feed RSS? \nUtilizza RSSHub per generare feed RSS per YouTube, Twitter e migliaia di altre piattaforme."
     }
-  },
-  "sites": {
-    "homeInlineDescription": "Supporta {{sites}} e altro.",
-    "moreDescription": "La lista completa yt-dlp viene aggiornata costantemente dalla comunità.",
-    "moreTitle": "Hai bisogno di un altro sito?",
-    "openFullList": "Apri lista completa siti supportati",
-    "pageDescription": "VidBee usa yt-dlp sotto il cofano per raggiungere centinaia di fonti.",
-    "pageIntro": "Ecco i servizi principali da cui le persone scaricano più spesso.",
-    "pageTitle": "Siti Supportati",
-    "popular": {
-      "bandcamp": {
-        "description": "Album di artisti indipendenti e uscite della comunità.",
-        "label": "Bandcamp"
-      },
-      "dailymotion": {
-        "description": "Notizie globali, sport e clip di intrattenimento.",
-        "label": "Dailymotion"
-      },
-      "facebook": {
-        "description": "Video di feed, Watch e Reels da pagine pubbliche.",
-        "label": "Facebook"
-      },
-      "instagram": {
-        "description": "Contenuto di feed, Stories, Reels e Highlights.",
-        "label": "Instagram"
-      },
-      "kick": {
-        "description": "Stream live e replay di creatori sulla piattaforma Kick.",
-        "label": "Kick"
-      },
-      "linkedin": {
-        "description": "Talk professionali, webinar e video di apprendimento.",
-        "label": "LinkedIn"
-      },
-      "mixcloud": {
-        "description": "Mix DJ, programmi radio e audio long-form.",
-        "label": "Mixcloud"
-      },
-      "niconico": {
-        "description": "Animazione giapponese, musica e archivio di trasmissioni live.",
-        "label": "Niconico"
-      },
-      "pinterest": {
-        "description": "Pin di idee, Reels tutorial e video di ispirazione lifestyle.",
-        "label": "Pinterest"
-      },
-      "reddit": {
-        "description": "Clip incorporati e video ospitati dalle comunità.",
-        "label": "Reddit"
-      },
-      "soundcloud": {
-        "description": "Traccia musicali, playlist e set DJ.",
-        "label": "SoundCloud"
-      },
-      "tiktok": {
-        "description": "Video brevi mobili, effetti e stream live.",
-        "label": "TikTok"
-      },
-      "tumblr": {
-        "description": "Media brevi creativi e montaggi di fan.",
-        "label": "Tumblr"
-      },
-      "twitch": {
-        "description": "Stream live di gaming, musica e IRL e VOD.",
-        "label": "Twitch"
-      },
-      "twitter": {
-        "description": "Post di timeline, registrazioni Spaces e trasmissioni.",
-        "label": "X (Twitter)"
-      },
-      "vimeo": {
-        "description": "Hosting video di alta qualità per creatori e aziende.",
-        "label": "Vimeo"
-      },
-      "youtube": {
-        "description": "Video long-form e livestream da creatori di tutto il mondo.",
-        "label": "YouTube"
-      },
-      "youtubemusic": {
-        "description": "Video musicali ufficiali, album e performance live.",
-        "label": "YouTube Music"
-      }
-    },
-    "popularSection": "Piattaforme principali",
-    "viewAll": "Visualizza tutti i siti supportati"
   }
 }

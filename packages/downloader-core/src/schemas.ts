@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const DownloadTypeSchema = z.enum(['video', 'audio'])
+export const DownloadTypeSchema = z.enum(['video', 'audio', 'transcript'])
 export const DownloadStatusSchema = z.enum([
   'pending',
   'downloading',
@@ -308,4 +308,123 @@ export const GetWebSettingsOutputSchema = z.object({
 
 export const SetWebSettingsInputSchema = z.object({
   settings: WebAppSettingsSchema
+})
+
+export const BookJobStatusSchema = z.enum([
+  'pending',
+  'downloading_transcript',
+  'structuring',
+  'verifying',
+  'generating_images',
+  'assembling',
+  'completed',
+  'error'
+])
+
+export const BookJobProgressSchema = z.object({
+  step: z.string(),
+  current: z.number(),
+  total: z.number(),
+  message: z.string()
+})
+
+export const BookGenerateInputSchema = z.object({
+  url: z.url(),
+  title: z.string().optional(),
+  transcript: z.string().optional(),
+  settings: DownloadRuntimeSettingsSchema.optional()
+})
+
+export const BookGenerateOutputSchema = z.object({
+  jobId: z.string()
+})
+
+export const BookStatusInputSchema = z.object({
+  jobId: z.string()
+})
+
+export const BookStatusOutputSchema = z.object({
+  jobId: z.string(),
+  status: BookJobStatusSchema,
+  progress: BookJobProgressSchema,
+  pdfPath: z.string().optional(),
+  error: z.string().optional()
+})
+
+export const MarkdownJobStatusSchema = z.enum([
+  'pending',
+  'downloading_transcript',
+  'generating',
+  'completed',
+  'error'
+])
+
+export const MarkdownJobProgressSchema = z.object({
+  step: z.string(),
+  current: z.number(),
+  total: z.number(),
+  message: z.string()
+})
+
+export const MarkdownGenerateInputSchema = z.object({
+  url: z.url(),
+  title: z.string().optional(),
+  transcript: z.string().optional(),
+  settings: DownloadRuntimeSettingsSchema.optional()
+})
+
+export const MarkdownGenerateOutputSchema = z.object({
+  jobId: z.string()
+})
+
+export const MarkdownStatusInputSchema = z.object({
+  jobId: z.string()
+})
+
+export const MarkdownStatusOutputSchema = z.object({
+  jobId: z.string(),
+  status: MarkdownJobStatusSchema,
+  progress: MarkdownJobProgressSchema,
+  markdownPath: z.string().optional(),
+  markdownContent: z.string().optional(),
+  error: z.string().optional()
+})
+
+export const InfographicJobStatusSchema = z.enum([
+  'pending',
+  'downloading_transcript',
+  'summarizing',
+  'generating_image',
+  'completed',
+  'error'
+])
+
+export const InfographicJobProgressSchema = z.object({
+  step: z.string(),
+  current: z.number(),
+  total: z.number(),
+  message: z.string()
+})
+
+export const InfographicGenerateInputSchema = z.object({
+  url: z.url(),
+  title: z.string().optional(),
+  transcript: z.string().optional(),
+  settings: DownloadRuntimeSettingsSchema.optional()
+})
+
+export const InfographicGenerateOutputSchema = z.object({
+  jobId: z.string()
+})
+
+export const InfographicStatusInputSchema = z.object({
+  jobId: z.string()
+})
+
+export const InfographicStatusOutputSchema = z.object({
+  jobId: z.string(),
+  status: InfographicJobStatusSchema,
+  progress: InfographicJobProgressSchema,
+  imagePath: z.string().optional(),
+  error: z.string().optional()
 })

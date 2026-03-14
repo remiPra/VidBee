@@ -106,6 +106,30 @@
     "description": "從數百個網站下載影片和音訊",
     "title": "VidBee"
   },
+  "book": {
+    "title": "Book Generator",
+    "description": "Transform a YouTube transcript into an illustrated book using AI.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Book title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Book",
+    "generating": "Generating…",
+    "generationStarted": "Book generation started",
+    "generationFailed": "Failed to start book generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your book…",
+    "completed": "Book generated!",
+    "completedMessage": "Your illustrated book has been generated successfully. Pages are saved on the server.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "structuring": "Structuring into concept pages",
+      "verifying": "Verifying completeness",
+      "generatingImages": "Generating page illustrations",
+      "assembling": "Assembling book"
+    }
+  },
   "download": {
     "active": "進行中",
     "all": "全部",
@@ -183,6 +207,14 @@
     "unknownQuality": "未知品質",
     "unknownSize": "未知大小",
     "urlPlaceholder": "https://www.youtube.com/watch?v=...",
+    "transcript": "Transcript",
+    "transcriptDescription": "Download subtitles and captions only (no video or audio)",
+    "generateBook": "Generate Book",
+    "generateBookDescription": "Transform the transcript into an illustrated book (PDF) using AI",
+    "bookGenerating": "Generating book…",
+    "bookCompleted": "Book generated successfully!",
+    "bookFailed": "Book generation failed",
+    "bookProgress": "{{current}}/{{total}} — {{message}}",
     "video": "影片",
     "videoInfo": "影片資訊",
     "videoInfoUpdated": "影片資訊已更新",
@@ -306,13 +338,61 @@
     },
     "title": "下載歷史"
   },
+  "infographic": {
+    "title": "Infographic Generator",
+    "description": "Generate a visual infographic summary from a YouTube video.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Infographic title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Infographic",
+    "generating": "Generating…",
+    "generationStarted": "Infographic generation started",
+    "generationFailed": "Failed to start infographic generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your infographic…",
+    "completed": "Infographic generated!",
+    "completedMessage": "Your infographic summary is ready.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "summarizing": "Summarizing key points",
+      "generatingImage": "Generating infographic image"
+    }
+  },
+  "markdown": {
+    "title": "Markdown Generator",
+    "description": "Transform a YouTube transcript into a clean, corrected Markdown document.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Document title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Markdown",
+    "generating": "Generating…",
+    "generationStarted": "Markdown generation started",
+    "generationFailed": "Failed to start markdown generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your document…",
+    "completed": "Markdown generated!",
+    "completedMessage": "Your corrected Markdown document is ready.",
+    "failed": "Generation failed",
+    "copyMarkdown": "Copy Markdown",
+    "copied": "Copied!",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "generating": "Correcting and structuring"
+    }
+  },
   "menu": {
     "about": "關於",
+    "book": "Book",
     "download": "下載",
+    "infographic": "Infographic",
+    "markdown": "Markdown",
     "playlist": "下載播放清單",
+    "preferences": "偏好設定",
     "rss": "RSS",
     "subscriptions": "訂閱",
-    "preferences": "偏好設定",
     "supportedSites": "支援的網站",
     "theme": "主題："
   },
@@ -486,6 +566,91 @@
     },
     "video": "影片偏好"
   },
+  "sites": {
+    "homeInlineDescription": "支援 {{sites}} 等更多網站。",
+    "moreDescription": "完整的 yt-dlp 清單由社群持續更新。",
+    "moreTitle": "需要其他網站？",
+    "openFullList": "開啟全部支援網站清單",
+    "pageDescription": "VidBee 使用 yt-dlp 覆蓋數百個資源。",
+    "pageIntro": "以下是大家最常下載的主流服務。",
+    "pageTitle": "支援的網站",
+    "popular": {
+      "bandcamp": {
+        "description": "獨立藝術家專輯和社群發布。",
+        "label": "Bandcamp"
+      },
+      "dailymotion": {
+        "description": "全球新聞、體育和娛樂片段。",
+        "label": "Dailymotion"
+      },
+      "facebook": {
+        "description": "來自公開頁面的動態、觀看和 Reels 影片。",
+        "label": "Facebook"
+      },
+      "instagram": {
+        "description": "動態、故事、Reels 和精選內容。",
+        "label": "Instagram"
+      },
+      "kick": {
+        "description": "Kick 平台上的創作者直播和回放。",
+        "label": "Kick"
+      },
+      "linkedin": {
+        "description": "專業演講、網路研討會和學習影片。",
+        "label": "LinkedIn"
+      },
+      "mixcloud": {
+        "description": "DJ 混音、廣播節目和長音訊。",
+        "label": "Mixcloud"
+      },
+      "niconico": {
+        "description": "日本動畫、音樂和直播檔案。",
+        "label": "Niconico"
+      },
+      "pinterest": {
+        "description": "創意圖釘、教學 Reels 和生活方式靈感影片。",
+        "label": "Pinterest"
+      },
+      "reddit": {
+        "description": "來自社群的嵌入片段和託管影片。",
+        "label": "Reddit"
+      },
+      "soundcloud": {
+        "description": "音樂曲目、播放清單和 DJ 套裝。",
+        "label": "SoundCloud"
+      },
+      "tiktok": {
+        "description": "短影片、特效和直播。",
+        "label": "TikTok"
+      },
+      "tumblr": {
+        "description": "創意短影片和粉絲編輯。",
+        "label": "Tumblr"
+      },
+      "twitch": {
+        "description": "遊戲、音樂和 IRL 直播和 VOD。",
+        "label": "Twitch"
+      },
+      "twitter": {
+        "description": "時間軸貼文、Spaces 錄音和廣播。",
+        "label": "X (Twitter)"
+      },
+      "vimeo": {
+        "description": "高品質創作者和商業影片託管。",
+        "label": "Vimeo"
+      },
+      "youtube": {
+        "description": "來自全球創作者的長影片和直播。",
+        "label": "YouTube"
+      },
+      "youtubemusic": {
+        "description": "官方音樂影片、專輯和現場表演。",
+        "label": "YouTube Music"
+      }
+    },
+    "popularSection": "主流平台",
+    "viewAll": "檢視全部支援的網站"
+  },
   "subscriptions": {
     "title": "訂閱",
     "subtitle": "{{count}} 訂閱{{count，複數，一個 {} 其它 {s}}}",
@@ -596,90 +761,5 @@
       "openDocs": "打開 RSSHub 文檔",
       "hint": "沒有 RSS 源 URL？使用 RSSHub 為 YouTube、Twitter 和數千個其他平台生成 RSS 源。"
     }
-  },
-  "sites": {
-    "homeInlineDescription": "支援 {{sites}} 等更多網站。",
-    "moreDescription": "完整的 yt-dlp 清單由社群持續更新。",
-    "moreTitle": "需要其他網站？",
-    "openFullList": "開啟全部支援網站清單",
-    "pageDescription": "VidBee 使用 yt-dlp 覆蓋數百個資源。",
-    "pageIntro": "以下是大家最常下載的主流服務。",
-    "pageTitle": "支援的網站",
-    "popular": {
-      "bandcamp": {
-        "description": "獨立藝術家專輯和社群發布。",
-        "label": "Bandcamp"
-      },
-      "dailymotion": {
-        "description": "全球新聞、體育和娛樂片段。",
-        "label": "Dailymotion"
-      },
-      "facebook": {
-        "description": "來自公開頁面的動態、觀看和 Reels 影片。",
-        "label": "Facebook"
-      },
-      "instagram": {
-        "description": "動態、故事、Reels 和精選內容。",
-        "label": "Instagram"
-      },
-      "kick": {
-        "description": "Kick 平台上的創作者直播和回放。",
-        "label": "Kick"
-      },
-      "linkedin": {
-        "description": "專業演講、網路研討會和學習影片。",
-        "label": "LinkedIn"
-      },
-      "mixcloud": {
-        "description": "DJ 混音、廣播節目和長音訊。",
-        "label": "Mixcloud"
-      },
-      "niconico": {
-        "description": "日本動畫、音樂和直播檔案。",
-        "label": "Niconico"
-      },
-      "pinterest": {
-        "description": "創意圖釘、教學 Reels 和生活方式靈感影片。",
-        "label": "Pinterest"
-      },
-      "reddit": {
-        "description": "來自社群的嵌入片段和託管影片。",
-        "label": "Reddit"
-      },
-      "soundcloud": {
-        "description": "音樂曲目、播放清單和 DJ 套裝。",
-        "label": "SoundCloud"
-      },
-      "tiktok": {
-        "description": "短影片、特效和直播。",
-        "label": "TikTok"
-      },
-      "tumblr": {
-        "description": "創意短影片和粉絲編輯。",
-        "label": "Tumblr"
-      },
-      "twitch": {
-        "description": "遊戲、音樂和 IRL 直播和 VOD。",
-        "label": "Twitch"
-      },
-      "twitter": {
-        "description": "時間軸貼文、Spaces 錄音和廣播。",
-        "label": "X (Twitter)"
-      },
-      "vimeo": {
-        "description": "高品質創作者和商業影片託管。",
-        "label": "Vimeo"
-      },
-      "youtube": {
-        "description": "來自全球創作者的長影片和直播。",
-        "label": "YouTube"
-      },
-      "youtubemusic": {
-        "description": "官方音樂影片、專輯和現場表演。",
-        "label": "YouTube Music"
-      }
-    },
-    "popularSection": "主流平台",
-    "viewAll": "檢視全部支援的網站"
   }
 }

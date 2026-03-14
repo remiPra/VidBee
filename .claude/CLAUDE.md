@@ -1,123 +1,114 @@
-# Ultracite Code Standards
+# CLAUDE.md
 
-This project uses **Ultracite**, a zero-config preset that enforces strict code quality standards through automated formatting and linting.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Quick Reference
+## Project Overview
 
-- **Format code**: `pnpm dlx ultracite fix`
-- **Check for issues**: `pnpm dlx ultracite check`
-- **Diagnose setup**: `pnpm dlx ultracite doctor`
+VidBee is a video downloader supporting 1000+ sites via yt-dlp. It ships as an Electron desktop app, a Docker-ready web+API stack, a browser extension, and a docs site — all in one pnpm monorepo.
 
-Biome (the underlying engine) provides robust linting and formatting. Most issues are automatically fixable.
+## Common Commands
 
----
+```bash
+# Install dependencies
+pnpm install
 
-## Core Principles
+# Development
+pnpm run dev:desktop          # Electron desktop app (hot reload)
+pnpm run dev:api              # API server only (port 3100)
+pnpm run dev:web              # Web frontend only (proxies /rpc, /events, /images to API)
+pnpm run start:web            # API + Web together (recommended for web dev)
+pnpm run dev:docs             # Documentation site
+pnpm run dev:extension        # Browser extension
 
-Write code that is **accessible, performant, type-safe, and maintainable**. Focus on clarity and explicit intent over brevity.
+# Code quality
+pnpm run check                # Biome lint+format check (desktop)
+pnpm run check:api            # Biome check for API
+pnpm run check:web            # Biome check for web
+pnpm run typecheck            # TypeScript type checking
+pnpm run check:i18n           # Validate i18n key completeness
+pnpm dlx ultracite fix        # Auto-fix formatting/lint issues (run before committing)
 
-### Type Safety & Explicitness
+# Building
+pnpm run build                # Production build (desktop)
+pnpm run build:win / build:mac / build:linux  # Platform-specific desktop builds
+pnpm run build:web            # Web production build
+docker compose up -d --build  # Docker deployment (API + Web)
 
-- Use explicit types for function parameters and return values when they enhance clarity
-- Prefer `unknown` over `any` when the type is genuinely unknown
-- Use const assertions (`as const`) for immutable values and literal types
-- Leverage TypeScript's type narrowing instead of type assertions
-- Use meaningful variable names instead of magic numbers - extract constants with descriptive names
+# Testing
+pnpm --filter ./apps/web run test   # Web app tests (Vitest)
 
-### Modern JavaScript/TypeScript
+# Database
+pnpm run db:generate          # Generate Drizzle migrations
+pnpm run db:migrate           # Run migrations
+```
 
-- Use arrow functions for callbacks and short functions
-- Prefer `for...of` loops over `.forEach()` and indexed `for` loops
-- Use optional chaining (`?.`) and nullish coalescing (`??`) for safer property access
-- Prefer template literals over string concatenation
-- Use destructuring for object and array assignments
-- Use `const` by default, `let` only when reassignment is needed, never `var`
+## Architecture
 
-### Async & Promises
+### Monorepo Layout
 
-- Always `await` promises in async functions - don't forget to use the return value
-- Use `async/await` syntax instead of promise chains for better readability
-- Handle errors appropriately in async code with try-catch blocks
-- Don't use async functions as Promise executors
+| Path | What | Stack |
+|------|------|-------|
+| `apps/desktop` | Electron desktop app | Electron 38, React 19, electron-vite, Jotai, electron-ipc-decorator |
+| `apps/api` | REST + RPC backend | Fastify 5, oRPC, Better-SQLite3, Drizzle ORM |
+| `apps/web` | Web frontend | TanStack Start, React 19, oRPC client, Tailwind CSS 4 |
+| `apps/docs` | Documentation site | Next.js, Fumadocs |
+| `apps/extension` | Browser extension | WXT, React |
+| `packages/downloader-core` | Shared download logic, types, oRPC contract | yt-dlp-wrap-plus, Zod |
+| `packages/db` | Database schema (Drizzle) | drizzle-orm, better-sqlite3 |
+| `packages/i18n` | i18n config and locale files | i18next, react-i18next |
+| `packages/ui` | Shared component library | Radix UI, Tailwind, lucide-react |
 
-### React & JSX
+### oRPC Contract System
 
-- Use function components over class components
-- Call hooks at the top level only, never conditionally
-- Specify all dependencies in hook dependency arrays correctly
-- Use the `key` prop for elements in iterables (prefer unique IDs over array indices)
-- Nest children between opening and closing tags instead of passing as props
-- Don't define components inside other components
-- Use semantic HTML and ARIA attributes for accessibility:
-  - Provide meaningful alt text for images
-  - Use proper heading hierarchy
-  - Add labels for form inputs
-  - Include keyboard event handlers alongside mouse events
-  - Use semantic elements (`<button>`, `<nav>`, etc.) instead of divs with roles
+The API-Web communication is type-safe via oRPC:
+1. **Contract** defined in `packages/downloader-core/src/contract.ts` (shared types + route shapes)
+2. **Server** implements it in `apps/api/src/lib/rpc-router.ts` (Fastify handler at `/rpc/*`)
+3. **Client** consumes it in `apps/web/src/lib/orpc-client.ts` (fetch-based RPC link)
 
-### Error Handling & Debugging
+Real-time updates flow through SSE at `/events` (task progress, queue changes). The `SseHub` class in the API manages connections with 15s heartbeats.
 
-- Remove `console.log`, `debugger`, and `alert` statements from production code
-- Throw `Error` objects with descriptive messages, not strings or other values
-- Use `try-catch` blocks meaningfully - don't catch errors just to rethrow them
-- Prefer early returns over nested conditionals for error cases
+### Desktop vs Web Architecture
 
-### Code Organization
+Both platforms share `packages/downloader-core` for download logic, but differ in plumbing:
+- **Desktop**: IPC services in `apps/desktop/src/main/ipc/services/` expose functionality to the renderer via `electron-ipc-decorator`. Downloads run via direct yt-dlp process spawning.
+- **Web**: oRPC client calls the Fastify API server, which runs yt-dlp server-side. The web app proxies `/rpc`, `/events`, `/images` to the API in dev mode.
 
-- Keep functions focused and under reasonable cognitive complexity limits
-- Extract complex conditions into well-named boolean variables
-- Use early returns to reduce nesting
-- Prefer simple conditionals over nested ternary operators
-- Group related code together and separate concerns
+### Download Flow
 
-### Security
+`DownloaderCore` (in `packages/downloader-core`) manages the download queue and lifecycle:
+- Status progression: `pending → downloading → processing → completed | error | cancelled`
+- Download types: `video`, `audio`, `transcript`
+- Events emitted: `task-updated`, `queue-updated`
 
-- Add `rel="noopener"` when using `target="_blank"` on links
-- Avoid `dangerouslySetInnerHTML` unless absolutely necessary
-- Don't use `eval()` or assign directly to `document.cookie`
-- Validate and sanitize user input
+yt-dlp arguments are built in `packages/downloader-core/src/yt-dlp-args.ts`. Format preferences live in `packages/downloader-core/src/format-preferences.ts`.
 
-### Performance
+## Code Style
 
-- Avoid spread syntax in accumulators within loops
-- Use top-level regex literals instead of creating them in loops
-- Prefer specific imports over namespace imports
-- Avoid barrel files (index files that re-export everything)
-- Use proper image components (e.g., Next.js `<Image>`) over `<img>` tags
+- **Linter/Formatter**: Ultracite (Biome under the hood) — single quotes, no semicolons, 2-space indent
+- Run `pnpm dlx ultracite fix` before committing
+- Config: `biome.json` at repo root
 
-### Framework-Specific Guidance
+## i18n
 
-**Next.js:**
-- Use Next.js `<Image>` component for images
-- Use `next/head` or App Router metadata API for head elements
-- Use Server Components for async data fetching instead of async Client Components
+- Locale files in `packages/i18n/src/locales/` (en.json, fr.json)
+- Only edit `en.json` for new strings; maintainers handle other locales
+- Validate with `pnpm run check:i18n`
 
-**React 19+:**
-- Use ref as a prop instead of `React.forwardRef`
+## Environment Variables
 
-**Solid/Svelte/Vue/Qwik:**
-- Use `class` and `for` attributes (not `className` or `htmlFor`)
+### API (`apps/api`)
+- `VIDBEE_API_HOST` (default: `0.0.0.0`)
+- `VIDBEE_API_PORT` (default: `3100`)
+- `VIDBEE_DOWNLOAD_DIR` (default: cwd)
+- `VIDBEE_MAX_CONCURRENT` (default: unlimited)
+- `VIDBEE_HISTORY_STORE_PATH` (default: `.vidbee/vidbee.db`)
 
----
+### Web (`apps/web`)
+- `VITE_API_URL` (default: `window.location.origin`)
 
-## Testing
+## Conventions
 
-- Write assertions inside `it()` or `test()` blocks
-- Avoid done callbacks in async tests - use async/await instead
-- Don't use `.only` or `.skip` in committed code
-- Keep test suites reasonably flat - avoid excessive `describe` nesting
-
-## When Biome Can't Help
-
-Biome's linter will catch most issues automatically. Focus your attention on:
-
-1. **Business logic correctness** - Biome can't validate your algorithms
-2. **Meaningful naming** - Use descriptive names for functions, variables, and types
-3. **Architecture decisions** - Component structure, data flow, and API design
-4. **Edge cases** - Handle boundary conditions and error states
-5. **User experience** - Accessibility, performance, and usability considerations
-6. **Documentation** - Add comments for complex logic, but prefer self-documenting code
-
----
-
-Most formatting and common issues are automatically fixed by Biome. Run `pnpm dlx ultracite fix` before committing to ensure compliance.
+- Commit messages follow conventional commits: `type(scope): subject`
+- Node.js 18+, pnpm 8+
+- Use React 19 patterns (ref as prop, not `forwardRef`)
+- Desktop uses `vidbee://` protocol for deep linking

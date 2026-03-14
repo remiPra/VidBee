@@ -5,7 +5,10 @@ import { access, mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { implement, ORPCError } from '@orpc/server'
 import { downloaderContract } from '@vidbee/downloader-core'
+import { getBookJob, startBookGeneration } from './book-generator'
 import { downloaderCore, historyStore } from './downloader'
+import { getInfographicJob, startInfographicGeneration } from './infographic-generator'
+import { getMarkdownJob, startMarkdownGeneration } from './markdown-generator'
 import { webSettingsStore } from './web-settings-store'
 
 const os = implement(downloaderContract)
@@ -62,7 +65,8 @@ const openFileWithSystem = async (targetPath: string): Promise<boolean> => {
   }
 
   if (process.platform === 'win32') {
-    return runProcess('cmd', ['/c', 'start', '', targetPath])
+    spawn('cmd', ['/c', 'start', '', targetPath], { stdio: 'ignore', windowsHide: true })
+    return true
   }
 
   return runProcess('xdg-open', [targetPath])
@@ -74,7 +78,9 @@ const openFileLocationWithSystem = async (targetPath: string): Promise<boolean> 
   }
 
   if (process.platform === 'win32') {
-    return runProcess('explorer', [`/select,${targetPath}`])
+    // explorer.exe always returns exit code 1, so we use spawn and assume success
+    spawn('explorer', ['/select,', targetPath], { stdio: 'ignore', windowsHide: true })
+    return true
   }
 
   return runProcess('xdg-open', [path.dirname(targetPath)])
@@ -467,6 +473,103 @@ export const rpcRouter = os.router({
         throw new ORPCError('INTERNAL_SERVER_ERROR', {
           message: toErrorMessage(error, 'Failed to save settings.')
         })
+      }
+    })
+  },
+  book: {
+    generate: os.book.generate.handler(async ({ input }) => {
+      try {
+        const jobId = await startBookGeneration(
+          input.url,
+          input.title,
+          input.transcript,
+          input.settings
+        )
+        return { jobId }
+      } catch (error) {
+        throw new ORPCError('INTERNAL_SERVER_ERROR', {
+          message: toErrorMessage(error, 'Failed to start book generation.')
+        })
+      }
+    }),
+    status: os.book.status.handler(({ input }) => {
+      const job = getBookJob(input.jobId)
+      if (!job) {
+        throw new ORPCError('NOT_FOUND', {
+          message: 'Book generation job not found.'
+        })
+      }
+      return {
+        jobId: job.id,
+        status: job.status,
+        progress: job.progress,
+        pdfPath: job.pdfPath,
+        error: job.error
+      }
+    })
+  },
+  markdown: {
+    generate: os.markdown.generate.handler(async ({ input }) => {
+      try {
+        const jobId = await startMarkdownGeneration(
+          input.url,
+          input.title,
+          input.transcript,
+          input.settings
+        )
+        return { jobId }
+      } catch (error) {
+        throw new ORPCError('INTERNAL_SERVER_ERROR', {
+          message: toErrorMessage(error, 'Failed to start markdown generation.')
+        })
+      }
+    }),
+    status: os.markdown.status.handler(({ input }) => {
+      const job = getMarkdownJob(input.jobId)
+      if (!job) {
+        throw new ORPCError('NOT_FOUND', {
+          message: 'Markdown generation job not found.'
+        })
+      }
+      return {
+        jobId: job.id,
+        status: job.status,
+        progress: job.progress,
+        markdownPath: job.markdownPath,
+        markdownContent: job.markdownContent,
+        error: job.error
+      }
+    })
+  },
+  infographic: {
+    generate: os.infographic.generate.handler(async ({ input }) => {
+      try {
+        const jobId = await startInfographicGeneration(
+          input.url,
+          input.title,
+          input.transcript,
+          input.settings
+        )
+        return { jobId }
+      } catch (error) {
+        throw new ORPCError('INTERNAL_SERVER_ERROR', {
+          message: toErrorMessage(error, 'Failed to start infographic generation.')
+        })
+      }
+    }),
+    status: os.infographic.status.handler(({ input }) => {
+      const job = getInfographicJob(input.jobId)
+      if (!job) {
+        throw new ORPCError('NOT_FOUND', {
+          message: 'Infographic generation job not found.'
+        })
+      }
+      return {
+        jobId: job.id,
+        status: job.status,
+        progress: job.progress,
+        imagePath: job.imagePath,
+        error: job.error
       }
     })
   }

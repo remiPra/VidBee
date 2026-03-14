@@ -8,7 +8,10 @@ import { RPCHandler } from '@orpc/server/fastify'
 import { ZodToJsonSchemaConverter } from '@orpc/zod/zod4'
 import type { DownloadTask } from '@vidbee/downloader-core'
 import Fastify from 'fastify'
+import { setBookProgressCallback } from './lib/book-generator'
 import { downloaderCore } from './lib/downloader'
+import { setInfographicProgressCallback } from './lib/infographic-generator'
+import { setMarkdownProgressCallback } from './lib/markdown-generator'
 import { rpcRouter } from './lib/rpc-router'
 import { SseHub } from './lib/sse'
 
@@ -144,6 +147,18 @@ export const createApiServer = async () => {
   })
   downloaderCore.on('queue-updated', (downloads: DownloadTask[]) => {
     sseHub.publish('queue-updated', { downloads })
+  })
+
+  setBookProgressCallback((jobId, job) => {
+    sseHub.publish('book-progress', { jobId, ...job })
+  })
+
+  setMarkdownProgressCallback((jobId, job) => {
+    sseHub.publish('markdown-progress', { jobId, ...job })
+  })
+
+  setInfographicProgressCallback((jobId, job) => {
+    sseHub.publish('infographic-progress', { jobId, ...job })
   })
 
   fastify.get('/health', async () => {

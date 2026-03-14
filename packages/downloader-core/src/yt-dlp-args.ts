@@ -15,7 +15,7 @@ export interface YtDlpDownloadSettings {
 
 export interface YtDlpDownloadOptions {
   url: string
-  type: 'video' | 'audio'
+  type: 'video' | 'audio' | 'transcript'
   format?: string
   audioFormat?: string
   audioFormatIds?: string[]
@@ -167,47 +167,54 @@ export const buildDownloadArgs = (
 ): string[] => {
   const args: string[] = ['--no-playlist', '--no-mtime', '--encoding', 'utf-8']
 
-  if (options.type === 'video') {
-    const formatSelector = resolveVideoFormatSelector(options)
-    if (formatSelector) {
-      args.push('-f', formatSelector)
-    }
-    if ((options.audioFormatIds?.length ?? 0) > 0 || formatSelector.includes('mergeall')) {
-      args.push('--audio-multistreams')
-    }
-  } else if (options.type === 'audio') {
-    args.push('-f', resolveAudioFormatSelector(options))
-  }
-
-  if (options.startTime || options.endTime) {
-    const start = options.startTime || '0'
-    const end = options.endTime || ''
-    args.push('--download-sections', `*${start}-${end}`)
-  }
-
-  const embedSubs = settings.embedSubs ?? true
-  const embedThumbnail = settings.embedThumbnail ?? false
-  const embedMetadata = settings.embedMetadata ?? true
-  const embedChapters = settings.embedChapters ?? true
   const browserForCookies = trim(settings.browserForCookies)
   const cookiesPath = trim(settings.cookiesPath)
-  const hasSubtitleAuth = (browserForCookies && browserForCookies !== 'none') || Boolean(cookiesPath)
-  const shouldAttemptSubtitles = !isBilibiliUrl(options.url) || hasSubtitleAuth
 
-  if (shouldAttemptSubtitles) {
-    if (embedSubs) {
-      args.push('--sub-langs', 'all')
-    } else {
-      args.push('--write-subs')
-    }
-    args.push(embedSubs ? '--embed-subs' : '--no-embed-subs')
+  if (options.type === 'transcript') {
+    args.push('--skip-download', '--write-subs', '--write-auto-subs', '--sub-langs', 'fr,en', '-i')
   } else {
-    args.push('--no-embed-subs')
-  }
+    if (options.type === 'video') {
+      const formatSelector = resolveVideoFormatSelector(options)
+      if (formatSelector) {
+        args.push('-f', formatSelector)
+      }
+      if ((options.audioFormatIds?.length ?? 0) > 0 || formatSelector.includes('mergeall')) {
+        args.push('--audio-multistreams')
+      }
+    } else if (options.type === 'audio') {
+      args.push('-f', resolveAudioFormatSelector(options))
+    }
 
-  args.push(embedThumbnail ? '--embed-thumbnail' : '--no-embed-thumbnail')
-  args.push(embedMetadata ? '--embed-metadata' : '--no-embed-metadata')
-  args.push(embedChapters ? '--embed-chapters' : '--no-embed-chapters')
+    if (options.startTime || options.endTime) {
+      const start = options.startTime || '0'
+      const end = options.endTime || ''
+      args.push('--download-sections', `*${start}-${end}`)
+    }
+
+    const embedSubs = settings.embedSubs ?? true
+    const embedThumbnail = settings.embedThumbnail ?? false
+    const embedMetadata = settings.embedMetadata ?? true
+    const embedChapters = settings.embedChapters ?? true
+    const hasSubtitleAuth = (browserForCookies && browserForCookies !== 'none') || Boolean(cookiesPath)
+    const shouldAttemptSubtitles = !isBilibiliUrl(options.url) || hasSubtitleAuth
+
+    if (shouldAttemptSubtitles) {
+      if (embedSubs) {
+        args.push('--sub-langs', 'fr,en')
+        args.push('--write-auto-subs')
+      } else {
+        args.push('--write-subs', '--write-auto-subs')
+      }
+      args.push(embedSubs ? '--embed-subs' : '--no-embed-subs')
+      args.push('-i')
+    } else {
+      args.push('--no-embed-subs')
+    }
+
+    args.push(embedThumbnail ? '--embed-thumbnail' : '--no-embed-thumbnail')
+    args.push(embedMetadata ? '--embed-metadata' : '--no-embed-metadata')
+    args.push(embedChapters ? '--embed-chapters' : '--no-embed-chapters')
+  }
 
   const baseDownloadPath =
     trim(options.customDownloadPath) || trim(settings.downloadPath) || fallbackDownloadPath

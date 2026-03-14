@@ -106,6 +106,30 @@
     "description": "تحميل الفيديوهات والصوتيات من مئات المواقع",
     "title": "VidBee"
   },
+  "book": {
+    "title": "Book Generator",
+    "description": "Transform a YouTube transcript into an illustrated book using AI.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Book title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Book",
+    "generating": "Generating…",
+    "generationStarted": "Book generation started",
+    "generationFailed": "Failed to start book generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your book…",
+    "completed": "Book generated!",
+    "completedMessage": "Your illustrated book has been generated successfully. Pages are saved on the server.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "structuring": "Structuring into concept pages",
+      "verifying": "Verifying completeness",
+      "generatingImages": "Generating page illustrations",
+      "assembling": "Assembling book"
+    }
+  },
   "download": {
     "active": "نشط",
     "all": "الكل",
@@ -183,6 +207,14 @@
     "unknownQuality": "جودة غير معروفة",
     "unknownSize": "حجم غير معروف",
     "urlPlaceholder": "https://www.youtube.com/watch?v=...",
+    "transcript": "Transcript",
+    "transcriptDescription": "Download subtitles and captions only (no video or audio)",
+    "generateBook": "Generate Book",
+    "generateBookDescription": "Transform the transcript into an illustrated book (PDF) using AI",
+    "bookGenerating": "Generating book…",
+    "bookCompleted": "Book generated successfully!",
+    "bookFailed": "Book generation failed",
+    "bookProgress": "{{current}}/{{total}} — {{message}}",
     "video": "فيديو",
     "videoInfo": "معلومات الفيديو",
     "videoInfoUpdated": "تم تحديث معلومات الفيديو",
@@ -306,13 +338,61 @@
     },
     "title": "سجل التحميل"
   },
+  "infographic": {
+    "title": "Infographic Generator",
+    "description": "Generate a visual infographic summary from a YouTube video.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Infographic title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Infographic",
+    "generating": "Generating…",
+    "generationStarted": "Infographic generation started",
+    "generationFailed": "Failed to start infographic generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your infographic…",
+    "completed": "Infographic generated!",
+    "completedMessage": "Your infographic summary is ready.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "summarizing": "Summarizing key points",
+      "generatingImage": "Generating infographic image"
+    }
+  },
+  "markdown": {
+    "title": "Markdown Generator",
+    "description": "Transform a YouTube transcript into a clean, corrected Markdown document.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Document title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Markdown",
+    "generating": "Generating…",
+    "generationStarted": "Markdown generation started",
+    "generationFailed": "Failed to start markdown generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your document…",
+    "completed": "Markdown generated!",
+    "completedMessage": "Your corrected Markdown document is ready.",
+    "failed": "Generation failed",
+    "copyMarkdown": "Copy Markdown",
+    "copied": "Copied!",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "generating": "Correcting and structuring"
+    }
+  },
   "menu": {
     "about": "حول",
+    "book": "Book",
     "download": "تحميل",
+    "infographic": "Infographic",
+    "markdown": "Markdown",
     "playlist": "تحميل قائمة التشغيل",
+    "preferences": "التفضيلات",
     "rss": "RSS",
     "subscriptions": "الاشتراكات",
-    "preferences": "التفضيلات",
     "supportedSites": "المواقع المدعومة",
     "theme": "المظهر:"
   },
@@ -486,6 +566,91 @@
     },
     "video": "تفضيلات الفيديو"
   },
+  "sites": {
+    "homeInlineDescription": "يدعم {{sites}} والمزيد.",
+    "moreDescription": "يتم تحديث قائمة yt-dlp الكاملة باستمرار من قبل المجتمع.",
+    "moreTitle": "تحتاج موقعاً آخر؟",
+    "openFullList": "فتح قائمة المواقع المدعومة الكاملة",
+    "pageDescription": "يستخدم VidBee yt-dlp تحت الغطاء للوصول إلى مئات المصادر.",
+    "pageIntro": "إليك الخدمات الرئيسية التي يقوم الناس بتحميلها منها في أغلب الأحيان.",
+    "pageTitle": "المواقع المدعومة",
+    "popular": {
+      "bandcamp": {
+        "description": "ألبومات الفنانين المستقلين وإصدارات المجتمع.",
+        "label": "Bandcamp"
+      },
+      "dailymotion": {
+        "description": "الأخبار العالمية والرياضة ومقاطع الترفيه.",
+        "label": "Dailymotion"
+      },
+      "facebook": {
+        "description": "مقاطع فيديو Feed و Watch و Reels من الصفحات العامة.",
+        "label": "Facebook"
+      },
+      "instagram": {
+        "description": "محتوى Feed و Stories و Reels و Highlights.",
+        "label": "Instagram"
+      },
+      "kick": {
+        "description": "البث المباشر للمبدعين وإعادة التشغيل على منصة Kick.",
+        "label": "Kick"
+      },
+      "linkedin": {
+        "description": "المحادثات المهنية والندوات عبر الويب ومقاطع الفيديو التعليمية.",
+        "label": "LinkedIn"
+      },
+      "mixcloud": {
+        "description": "مزج DJ وبرامج الراديو والصوت طويل الشكل.",
+        "label": "Mixcloud"
+      },
+      "niconico": {
+        "description": "أرشيف الرسوم المتحركة اليابانية والموسيقى والبث المباشر.",
+        "label": "Niconico"
+      },
+      "pinterest": {
+        "description": "دبابيس الأفكار ومقاطع كيفية القيام بذلك ومقاطع فيديو إلهام نمط الحياة.",
+        "label": "Pinterest"
+      },
+      "reddit": {
+        "description": "المقاطع المضمنة ومقاطع الفيديو المستضافة من المجتمعات.",
+        "label": "Reddit"
+      },
+      "soundcloud": {
+        "description": "مقاطع الموسيقى وقوائم التشغيل ومجموعات DJ.",
+        "label": "SoundCloud"
+      },
+      "tiktok": {
+        "description": "مقاطع فيديو قصيرة للهاتف المحمول والتأثيرات والبث المباشر.",
+        "label": "TikTok"
+      },
+      "tumblr": {
+        "description": "الوسائط الإبداعية قصيرة الشكل وتحريرات المعجبين.",
+        "label": "Tumblr"
+      },
+      "twitch": {
+        "description": "البث المباشر للألعاب والموسيقى و IRL و VODs.",
+        "label": "Twitch"
+      },
+      "twitter": {
+        "description": "منشورات الجدول الزمني وتسجيلات Spaces والبث.",
+        "label": "X (Twitter)"
+      },
+      "vimeo": {
+        "description": "استضافة فيديو عالية الجودة للمبدعين والأعمال.",
+        "label": "Vimeo"
+      },
+      "youtube": {
+        "description": "فيديو طويل الشكل والبث المباشر من المبدعين في جميع أنحاء العالم.",
+        "label": "YouTube"
+      },
+      "youtubemusic": {
+        "description": "مقاطع فيديو موسيقية رسمية وألبومات وعروض مباشرة.",
+        "label": "YouTube Music"
+      }
+    },
+    "popularSection": "المنصات الرئيسية",
+    "viewAll": "عرض جميع المواقع المدعومة"
+  },
   "subscriptions": {
     "title": "الاشتراكات",
     "subtitle": "{{count}} اشتراك{{count, plural, one {} other {}}}",
@@ -596,90 +761,5 @@
       "openDocs": "فتح وثائق RSSHub",
       "hint": "ليس لديك رابط تغذية RSS؟ استخدم RSSHub لإنشاء تغذيات RSS لـ YouTube و Twitter والآلاف من المنصات الأخرى."
     }
-  },
-  "sites": {
-    "homeInlineDescription": "يدعم {{sites}} والمزيد.",
-    "moreDescription": "يتم تحديث قائمة yt-dlp الكاملة باستمرار من قبل المجتمع.",
-    "moreTitle": "تحتاج موقعاً آخر؟",
-    "openFullList": "فتح قائمة المواقع المدعومة الكاملة",
-    "pageDescription": "يستخدم VidBee yt-dlp تحت الغطاء للوصول إلى مئات المصادر.",
-    "pageIntro": "إليك الخدمات الرئيسية التي يقوم الناس بتحميلها منها في أغلب الأحيان.",
-    "pageTitle": "المواقع المدعومة",
-    "popular": {
-      "bandcamp": {
-        "description": "ألبومات الفنانين المستقلين وإصدارات المجتمع.",
-        "label": "Bandcamp"
-      },
-      "dailymotion": {
-        "description": "الأخبار العالمية والرياضة ومقاطع الترفيه.",
-        "label": "Dailymotion"
-      },
-      "facebook": {
-        "description": "مقاطع فيديو Feed و Watch و Reels من الصفحات العامة.",
-        "label": "Facebook"
-      },
-      "instagram": {
-        "description": "محتوى Feed و Stories و Reels و Highlights.",
-        "label": "Instagram"
-      },
-      "kick": {
-        "description": "البث المباشر للمبدعين وإعادة التشغيل على منصة Kick.",
-        "label": "Kick"
-      },
-      "linkedin": {
-        "description": "المحادثات المهنية والندوات عبر الويب ومقاطع الفيديو التعليمية.",
-        "label": "LinkedIn"
-      },
-      "mixcloud": {
-        "description": "مزج DJ وبرامج الراديو والصوت طويل الشكل.",
-        "label": "Mixcloud"
-      },
-      "niconico": {
-        "description": "أرشيف الرسوم المتحركة اليابانية والموسيقى والبث المباشر.",
-        "label": "Niconico"
-      },
-      "pinterest": {
-        "description": "دبابيس الأفكار ومقاطع كيفية القيام بذلك ومقاطع فيديو إلهام نمط الحياة.",
-        "label": "Pinterest"
-      },
-      "reddit": {
-        "description": "المقاطع المضمنة ومقاطع الفيديو المستضافة من المجتمعات.",
-        "label": "Reddit"
-      },
-      "soundcloud": {
-        "description": "مقاطع الموسيقى وقوائم التشغيل ومجموعات DJ.",
-        "label": "SoundCloud"
-      },
-      "tiktok": {
-        "description": "مقاطع فيديو قصيرة للهاتف المحمول والتأثيرات والبث المباشر.",
-        "label": "TikTok"
-      },
-      "tumblr": {
-        "description": "الوسائط الإبداعية قصيرة الشكل وتحريرات المعجبين.",
-        "label": "Tumblr"
-      },
-      "twitch": {
-        "description": "البث المباشر للألعاب والموسيقى و IRL و VODs.",
-        "label": "Twitch"
-      },
-      "twitter": {
-        "description": "منشورات الجدول الزمني وتسجيلات Spaces والبث.",
-        "label": "X (Twitter)"
-      },
-      "vimeo": {
-        "description": "استضافة فيديو عالية الجودة للمبدعين والأعمال.",
-        "label": "Vimeo"
-      },
-      "youtube": {
-        "description": "فيديو طويل الشكل والبث المباشر من المبدعين في جميع أنحاء العالم.",
-        "label": "YouTube"
-      },
-      "youtubemusic": {
-        "description": "مقاطع فيديو موسيقية رسمية وألبومات وعروض مباشرة.",
-        "label": "YouTube Music"
-      }
-    },
-    "popularSection": "المنصات الرئيسية",
-    "viewAll": "عرض جميع المواقع المدعومة"
   }
 }

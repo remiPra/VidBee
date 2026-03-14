@@ -1,4 +1,4 @@
-export type DownloadType = 'video' | 'audio'
+export type DownloadType = 'video' | 'audio' | 'transcript'
 
 export type DownloadStatus =
   | 'pending'
@@ -213,4 +213,120 @@ export interface ListDirectoriesOutput {
 
 export interface UploadSettingsFileOutput {
   path: string
+}
+
+export type BookJobStatus =
+  | 'pending'
+  | 'downloading_transcript'
+  | 'structuring'
+  | 'verifying'
+  | 'generating_images'
+  | 'assembling'
+  | 'completed'
+  | 'error'
+
+export interface BookJobProgress {
+  step: string
+  current: number
+  total: number
+  message: string
+}
+
+export interface BookGenerateInput {
+  url: string
+  title?: string
+  transcript?: string
+  settings?: DownloadRuntimeSettings
+}
+
+export interface BookGenerateOutput {
+  jobId: string
+}
+
+export interface BookStatusInput {
+  jobId: string
+}
+
+export interface BookStatusOutput {
+  jobId: string
+  status: BookJobStatus
+  progress: BookJobProgress
+  pdfPath?: string
+  error?: string
+}
+
+export type MarkdownJobStatus =
+  | 'pending'
+  | 'downloading_transcript'
+  | 'generating'
+  | 'completed'
+  | 'error'
+
+export interface MarkdownJobProgress {
+  step: string
+  current: number
+  total: number
+  message: string
+}
+
+export interface MarkdownGenerateInput {
+  url: string
+  title?: string
+  transcript?: string
+  settings?: DownloadRuntimeSettings
+}
+
+export interface MarkdownGenerateOutput {
+  jobId: string
+}
+
+export interface MarkdownStatusInput {
+  jobId: string
+}
+
+export interface MarkdownStatusOutput {
+  jobId: string
+  status: MarkdownJobStatus
+  progress: MarkdownJobProgress
+  markdownPath?: string
+  markdownContent?: string
+  error?: string
+}
+
+export type InfographicJobStatus =
+  | 'pending'
+  | 'downloading_transcript'
+  | 'summarizing'
+  | 'generating_image'
+  | 'completed'
+  | 'error'
+
+export interface InfographicJobProgress {
+  step: string
+  current: number
+  total: number
+  message: string
+}
+
+export interface InfographicGenerateInput {
+  url: string
+  title?: string
+  transcript?: string
+  settings?: DownloadRuntimeSettings
+}
+
+export interface InfographicGenerateOutput {
+  jobId: string
+}
+
+export interface InfographicStatusInput {
+  jobId: string
+}
+
+export interface InfographicStatusOutput {
+  jobId: string
+  status: InfographicJobStatus
+  progress: InfographicJobProgress
+  imagePath?: string
+  error?: string
 }

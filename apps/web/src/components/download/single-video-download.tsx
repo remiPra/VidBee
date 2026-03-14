@@ -28,7 +28,7 @@ import { resolveImageProxyUrl } from "../../lib/remote-image-proxy";
 
 export interface SingleVideoState {
 	title: string;
-	activeTab: "video" | "audio";
+	activeTab: "video" | "audio" | "transcript";
 	selectedVideoFormat: string;
 	selectedAudioFormat: string;
 	selectedContainer?: string;
@@ -756,6 +756,19 @@ export function SingleVideoDownload({
 									>
 										{t("download.audio")}
 									</Button>
+									<Button
+										className={cn(
+											"h-5 rounded-sm px-2 text-[11px]",
+											activeTab === "transcript"
+												? "bg-background text-foreground"
+												: "text-muted-foreground/60",
+										)}
+										onClick={() => onStateChange({ activeTab: "transcript" })}
+										size="sm"
+										variant={activeTab === "transcript" ? "secondary" : "ghost"}
+									>
+										{t("download.transcript")}
+									</Button>
 								</div>
 
 								<Button
@@ -877,26 +890,43 @@ export function SingleVideoDownload({
 							</div>
 						</div>
 
-						<ScrollArea className="my-3 max-h-72 flex-1 overflow-y-auto">
-							<FormatList
-								codec={selectedCodec}
-								formats={filteredFormats}
-								onFormatChange={(formatId) =>
-									onStateChange(
+						{activeTab === "transcript" ? (
+							<div className="my-3 flex flex-col items-center justify-center gap-3 rounded-md border border-dashed px-4 py-6 text-center text-muted-foreground text-sm">
+								<span className="font-medium text-foreground">
+									{t("download.transcript")}
+								</span>
+								<span>{t("download.transcriptDescription")}</span>
+								<div className="mt-1 w-full border-t pt-3">
+									<span className="font-medium text-foreground">
+										{t("download.generateBook")}
+									</span>
+									<p className="mt-1 text-muted-foreground text-xs">
+										{t("download.generateBookDescription")}
+									</p>
+								</div>
+							</div>
+						) : (
+							<ScrollArea className="my-3 max-h-72 flex-1 overflow-y-auto">
+								<FormatList
+									codec={selectedCodec}
+									formats={filteredFormats}
+									onFormatChange={(formatId) =>
+										onStateChange(
+											activeTab === "video"
+												? { selectedVideoFormat: formatId }
+												: { selectedAudioFormat: formatId },
+										)
+									}
+									oneClickQuality={oneClickQuality}
+									selectedFormat={
 										activeTab === "video"
-											? { selectedVideoFormat: formatId }
-											: { selectedAudioFormat: formatId },
-									)
-								}
-								oneClickQuality={oneClickQuality}
-								selectedFormat={
-									activeTab === "video"
-										? state.selectedVideoFormat
-										: state.selectedAudioFormat
-								}
-								type={activeTab}
-							/>
-						</ScrollArea>
+											? state.selectedVideoFormat
+											: state.selectedAudioFormat
+									}
+									type={activeTab}
+								/>
+							</ScrollArea>
+						)}
 					</div>
 				</div>
 			)}

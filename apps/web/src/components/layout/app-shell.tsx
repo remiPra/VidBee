@@ -7,7 +7,7 @@ import { appSidebarIcons } from "@vidbee/ui/components/ui/app-sidebar-icons";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-type AppPage = "about" | "download" | "settings";
+type AppPage = "about" | "book" | "download" | "infographic" | "markdown" | "settings";
 
 interface AppShellProps {
 	children: ReactNode;
@@ -34,6 +34,33 @@ export const AppShell = ({ children, page }: AppShellProps) => {
 			label: t("menu.download"),
 			onClick: () => {
 				void navigate({ to: "/" });
+			},
+		},
+		{
+			id: "book",
+			active: page === "book",
+			icon: appSidebarIcons.book,
+			label: t("menu.book"),
+			onClick: () => {
+				void navigate({ to: "/book" });
+			},
+		},
+		{
+			id: "markdown",
+			active: page === "markdown",
+			icon: appSidebarIcons.markdown,
+			label: t("menu.markdown"),
+			onClick: () => {
+				void navigate({ to: "/markdown" });
+			},
+		},
+		{
+			id: "infographic",
+			active: page === "infographic",
+			icon: appSidebarIcons.infographic,
+			label: t("menu.infographic"),
+			onClick: () => {
+				void navigate({ to: "/infographic" });
 			},
 		},
 		{

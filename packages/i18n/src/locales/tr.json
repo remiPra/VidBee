@@ -106,6 +106,30 @@
     "description": "Yüzlerce siteden video ve ses dosyalarını indirin",
     "title": "VidBee"
   },
+  "book": {
+    "title": "Book Generator",
+    "description": "Transform a YouTube transcript into an illustrated book using AI.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Book title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Book",
+    "generating": "Generating…",
+    "generationStarted": "Book generation started",
+    "generationFailed": "Failed to start book generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your book…",
+    "completed": "Book generated!",
+    "completedMessage": "Your illustrated book has been generated successfully. Pages are saved on the server.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "structuring": "Structuring into concept pages",
+      "verifying": "Verifying completeness",
+      "generatingImages": "Generating page illustrations",
+      "assembling": "Assembling book"
+    }
+  },
   "download": {
     "active": "Aktif",
     "all": "Tümü",
@@ -183,6 +207,14 @@
     "unknownQuality": "Bilinmeyen kalite",
     "unknownSize": "Bilinmeyen boyut",
     "urlPlaceholder": "https://www.youtube.com/watch?v=...",
+    "transcript": "Transcript",
+    "transcriptDescription": "Download subtitles and captions only (no video or audio)",
+    "generateBook": "Generate Book",
+    "generateBookDescription": "Transform the transcript into an illustrated book (PDF) using AI",
+    "bookGenerating": "Generating book…",
+    "bookCompleted": "Book generated successfully!",
+    "bookFailed": "Book generation failed",
+    "bookProgress": "{{current}}/{{total}} — {{message}}",
     "video": "Video",
     "videoInfo": "Video Bilgisi",
     "videoInfoUpdated": "Video bilgisi güncellendi",
@@ -306,13 +338,61 @@
     },
     "title": "İndirme Geçmişi"
   },
+  "infographic": {
+    "title": "Infographic Generator",
+    "description": "Generate a visual infographic summary from a YouTube video.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Infographic title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Infographic",
+    "generating": "Generating…",
+    "generationStarted": "Infographic generation started",
+    "generationFailed": "Failed to start infographic generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your infographic…",
+    "completed": "Infographic generated!",
+    "completedMessage": "Your infographic summary is ready.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "summarizing": "Summarizing key points",
+      "generatingImage": "Generating infographic image"
+    }
+  },
+  "markdown": {
+    "title": "Markdown Generator",
+    "description": "Transform a YouTube transcript into a clean, corrected Markdown document.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Document title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Markdown",
+    "generating": "Generating…",
+    "generationStarted": "Markdown generation started",
+    "generationFailed": "Failed to start markdown generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your document…",
+    "completed": "Markdown generated!",
+    "completedMessage": "Your corrected Markdown document is ready.",
+    "failed": "Generation failed",
+    "copyMarkdown": "Copy Markdown",
+    "copied": "Copied!",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "generating": "Correcting and structuring"
+    }
+  },
   "menu": {
     "about": "Hakkında",
+    "book": "Book",
     "download": "İndir",
+    "infographic": "Infographic",
+    "markdown": "Markdown",
     "playlist": "Oynatma listesini indir",
+    "preferences": "Tercihler",
     "rss": "RSS",
     "subscriptions": "Abonelikler",
-    "preferences": "Tercihler",
     "supportedSites": "Desteklenen Siteler",
     "theme": "Tema:"
   },
@@ -486,6 +566,91 @@
     },
     "video": "Video Tercihleri"
   },
+  "sites": {
+    "homeInlineDescription": "{{sites}} ve daha fazlasını destekler.",
+    "moreDescription": "yt-dlp listesinin tamamı topluluk tarafından sürekli güncellenmektedir.",
+    "moreTitle": "Başka bir siteye mi ihtiyacınız var?",
+    "openFullList": "Tam desteklenen sitelerin listesini aç",
+    "pageDescription": "VidBee, yüzlerce kaynağa ulaşmak için arka planda yt-dlp kullanır.",
+    "pageIntro": "İşte insanların en sık indirdiği ana akış hizmetleri.",
+    "pageTitle": "Desteklenen Siteler",
+    "popular": {
+      "bandcamp": {
+        "description": "Bağımsız sanatçı albümleri ve topluluk yayınları.",
+        "label": "Bandcamp"
+      },
+      "dailymotion": {
+        "description": "Küresel haberler, spor ve eğlence klipleri.",
+        "label": "Dailymotion"
+      },
+      "facebook": {
+        "description": "Halka açık sayfalardan Akış, İzleme ve Reels videolarını izleyin.",
+        "label": "Facebook"
+      },
+      "instagram": {
+        "description": "Akış, Hikayeler, Reels ve Öne Çıkanlar içeriği.",
+        "label": "Instagram"
+      },
+      "kick": {
+        "description": "Üreticiler, Kick platformunda canlı yayınlar ve tekrarlar yapar.",
+        "label": "Kick"
+      },
+      "linkedin": {
+        "description": "Profesyonel konuşmalar, web seminerleri ve öğrenme videoları.",
+        "label": "LinkedIn"
+      },
+      "mixcloud": {
+        "description": "DJ miksleri, radyo programları ve uzun formatlı ses kayıtları.",
+        "label": "Mixcloud"
+      },
+      "niconico": {
+        "description": "Japon animasyonu, müzik ve canlı yayın arşivi.",
+        "label": "Niconico"
+      },
+      "pinterest": {
+        "description": "Fikir pimleri, nasıl yapılır videoları ve yaşam tarzı ilham videoları.",
+        "label": "Pinterest"
+      },
+      "reddit": {
+        "description": "Topluluklardan gömülü klipler ve barındırılan videolar.",
+        "label": "Reddit"
+      },
+      "soundcloud": {
+        "description": "Müzik parçaları, çalma listeleri ve DJ setleri.",
+        "label": "SoundCloud"
+      },
+      "tiktok": {
+        "description": "Kısa formatlı mobil videolar, efektler ve canlı yayınlar.",
+        "label": "TikTok"
+      },
+      "tumblr": {
+        "description": "Yaratıcı kısa formatlı medya ve hayran düzenlemeleri.",
+        "label": "Tumblr"
+      },
+      "twitch": {
+        "description": "Oyun, müzik, gerçek hayattaki canlı yayınlar ve VOD'lar.",
+        "label": "Twitch"
+      },
+      "twitter": {
+        "description": "Zaman akışı gönderileri, Spaces kayıtları ve yayınlar.",
+        "label": "X (Twitter)"
+      },
+      "vimeo": {
+        "description": "Yüksek kaliteli içerik üreticileri ve işletmeler için video barındırma hizmeti.",
+        "label": "Vimeo"
+      },
+      "youtube": {
+        "description": "Dünya çapındaki içerik üreticilerden uzun formatlı ve canlı yayın videolar.",
+        "label": "YouTube"
+      },
+      "youtubemusic": {
+        "description": "Resmi müzik videoları, albümler ve canlı performanslar.",
+        "label": "YouTube Music"
+      }
+    },
+    "popularSection": "Ana platformlar",
+    "viewAll": "Desteklenen tüm siteleri görüntüle"
+  },
   "subscriptions": {
     "title": "Abonelikler",
     "subtitle": "{{count}} subscription{{count, plural, one {} other {s}}}",
@@ -596,90 +761,5 @@
       "openDocs": "RSSHub Dökümantasyonunu Aç",
       "hint": "RSS besleme URL'iniz yok mu? RSSHub'ı kullanarak YouTube, Twitter ve binlerce diğer platform için RSS beslemeleri oluşturun."
     }
-  },
-  "sites": {
-    "homeInlineDescription": "{{sites}} ve daha fazlasını destekler.",
-    "moreDescription": "yt-dlp listesinin tamamı topluluk tarafından sürekli güncellenmektedir.",
-    "moreTitle": "Başka bir siteye mi ihtiyacınız var?",
-    "openFullList": "Tam desteklenen sitelerin listesini aç",
-    "pageDescription": "VidBee, yüzlerce kaynağa ulaşmak için arka planda yt-dlp kullanır.",
-    "pageIntro": "İşte insanların en sık indirdiği ana akış hizmetleri.",
-    "pageTitle": "Desteklenen Siteler",
-    "popular": {
-      "bandcamp": {
-        "description": "Bağımsız sanatçı albümleri ve topluluk yayınları.",
-        "label": "Bandcamp"
-      },
-      "dailymotion": {
-        "description": "Küresel haberler, spor ve eğlence klipleri.",
-        "label": "Dailymotion"
-      },
-      "facebook": {
-        "description": "Halka açık sayfalardan Akış, İzleme ve Reels videolarını izleyin.",
-        "label": "Facebook"
-      },
-      "instagram": {
-        "description": "Akış, Hikayeler, Reels ve Öne Çıkanlar içeriği.",
-        "label": "Instagram"
-      },
-      "kick": {
-        "description": "Üreticiler, Kick platformunda canlı yayınlar ve tekrarlar yapar.",
-        "label": "Kick"
-      },
-      "linkedin": {
-        "description": "Profesyonel konuşmalar, web seminerleri ve öğrenme videoları.",
-        "label": "LinkedIn"
-      },
-      "mixcloud": {
-        "description": "DJ miksleri, radyo programları ve uzun formatlı ses kayıtları.",
-        "label": "Mixcloud"
-      },
-      "niconico": {
-        "description": "Japon animasyonu, müzik ve canlı yayın arşivi.",
-        "label": "Niconico"
-      },
-      "pinterest": {
-        "description": "Fikir pimleri, nasıl yapılır videoları ve yaşam tarzı ilham videoları.",
-        "label": "Pinterest"
-      },
-      "reddit": {
-        "description": "Topluluklardan gömülü klipler ve barındırılan videolar.",
-        "label": "Reddit"
-      },
-      "soundcloud": {
-        "description": "Müzik parçaları, çalma listeleri ve DJ setleri.",
-        "label": "SoundCloud"
-      },
-      "tiktok": {
-        "description": "Kısa formatlı mobil videolar, efektler ve canlı yayınlar.",
-        "label": "TikTok"
-      },
-      "tumblr": {
-        "description": "Yaratıcı kısa formatlı medya ve hayran düzenlemeleri.",
-        "label": "Tumblr"
-      },
-      "twitch": {
-        "description": "Oyun, müzik, gerçek hayattaki canlı yayınlar ve VOD'lar.",
-        "label": "Twitch"
-      },
-      "twitter": {
-        "description": "Zaman akışı gönderileri, Spaces kayıtları ve yayınlar.",
-        "label": "X (Twitter)"
-      },
-      "vimeo": {
-        "description": "Yüksek kaliteli içerik üreticileri ve işletmeler için video barındırma hizmeti.",
-        "label": "Vimeo"
-      },
-      "youtube": {
-        "description": "Dünya çapındaki içerik üreticilerden uzun formatlı ve canlı yayın videolar.",
-        "label": "YouTube"
-      },
-      "youtubemusic": {
-        "description": "Resmi müzik videoları, albümler ve canlı performanslar.",
-        "label": "YouTube Music"
-      }
-    },
-    "popularSection": "Ana platformlar",
-    "viewAll": "Desteklenen tüm siteleri görüntüle"
   }
 }

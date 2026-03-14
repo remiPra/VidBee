@@ -106,6 +106,30 @@
     "description": "Unduh video dan audio dari ratusan situs",
     "title": "VidBee"
   },
+  "book": {
+    "title": "Book Generator",
+    "description": "Transform a YouTube transcript into an illustrated book using AI.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Book title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Book",
+    "generating": "Generating…",
+    "generationStarted": "Book generation started",
+    "generationFailed": "Failed to start book generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your book…",
+    "completed": "Book generated!",
+    "completedMessage": "Your illustrated book has been generated successfully. Pages are saved on the server.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "structuring": "Structuring into concept pages",
+      "verifying": "Verifying completeness",
+      "generatingImages": "Generating page illustrations",
+      "assembling": "Assembling book"
+    }
+  },
   "download": {
     "active": "Aktif",
     "all": "Semua",
@@ -183,6 +207,14 @@
     "unknownQuality": "Kualitas tidak diketahui",
     "unknownSize": "Ukuran tidak diketahui",
     "urlPlaceholder": "https://www.youtube.com/watch?v=...",
+    "transcript": "Transcript",
+    "transcriptDescription": "Download subtitles and captions only (no video or audio)",
+    "generateBook": "Generate Book",
+    "generateBookDescription": "Transform the transcript into an illustrated book (PDF) using AI",
+    "bookGenerating": "Generating book…",
+    "bookCompleted": "Book generated successfully!",
+    "bookFailed": "Book generation failed",
+    "bookProgress": "{{current}}/{{total}} — {{message}}",
     "video": "Video",
     "videoInfo": "Informasi Video",
     "videoInfoUpdated": "Informasi video diperbarui",
@@ -306,13 +338,61 @@
     },
     "title": "Riwayat Unduhan"
   },
+  "infographic": {
+    "title": "Infographic Generator",
+    "description": "Generate a visual infographic summary from a YouTube video.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Infographic title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Infographic",
+    "generating": "Generating…",
+    "generationStarted": "Infographic generation started",
+    "generationFailed": "Failed to start infographic generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your infographic…",
+    "completed": "Infographic generated!",
+    "completedMessage": "Your infographic summary is ready.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "summarizing": "Summarizing key points",
+      "generatingImage": "Generating infographic image"
+    }
+  },
+  "markdown": {
+    "title": "Markdown Generator",
+    "description": "Transform a YouTube transcript into a clean, corrected Markdown document.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Document title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Markdown",
+    "generating": "Generating…",
+    "generationStarted": "Markdown generation started",
+    "generationFailed": "Failed to start markdown generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your document…",
+    "completed": "Markdown generated!",
+    "completedMessage": "Your corrected Markdown document is ready.",
+    "failed": "Generation failed",
+    "copyMarkdown": "Copy Markdown",
+    "copied": "Copied!",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "generating": "Correcting and structuring"
+    }
+  },
   "menu": {
     "about": "Tentang",
+    "book": "Book",
     "download": "Unduh",
+    "infographic": "Infographic",
+    "markdown": "Markdown",
     "playlist": "Unduh Playlist",
+    "preferences": "Preferensi",
     "rss": "RSS",
     "subscriptions": "Berlangganan",
-    "preferences": "Preferensi",
     "supportedSites": "Situs yang Didukung",
     "theme": "Tema:"
   },
@@ -486,6 +566,91 @@
     },
     "video": "Preferensi Video"
   },
+  "sites": {
+    "homeInlineDescription": "Mendukung {{sites}} dan lainnya.",
+    "moreDescription": "Daftar lengkap yt-dlp terus diperbarui oleh komunitas.",
+    "moreTitle": "Perlu situs lain?",
+    "openFullList": "Buka daftar lengkap situs yang didukung",
+    "pageDescription": "VidBee menggunakan yt-dlp di balik layar untuk mencapai ratusan sumber.",
+    "pageIntro": "Berikut adalah layanan utama yang paling sering diunduh orang.",
+    "pageTitle": "Situs yang Didukung",
+    "popular": {
+      "bandcamp": {
+        "description": "Album artis independen dan rilis komunitas.",
+        "label": "Bandcamp"
+      },
+      "dailymotion": {
+        "description": "Klip berita, olahraga, dan hiburan global.",
+        "label": "Dailymotion"
+      },
+      "facebook": {
+        "description": "Video Feed, Watch, dan Reels dari halaman publik.",
+        "label": "Facebook"
+      },
+      "instagram": {
+        "description": "Konten Feed, Stories, Reels, dan Highlights.",
+        "label": "Instagram"
+      },
+      "kick": {
+        "description": "Streaming langsung dan replay kreator di platform Kick.",
+        "label": "Kick"
+      },
+      "linkedin": {
+        "description": "Pembicaraan profesional, webinar, dan video pembelajaran.",
+        "label": "LinkedIn"
+      },
+      "mixcloud": {
+        "description": "Mix DJ, acara radio, dan audio format panjang.",
+        "label": "Mixcloud"
+      },
+      "niconico": {
+        "description": "Arsip animasi, musik, dan siaran langsung Jepang.",
+        "label": "Niconico"
+      },
+      "pinterest": {
+        "description": "Pin ide, reel cara-cara, dan video inspirasi gaya hidup.",
+        "label": "Pinterest"
+      },
+      "reddit": {
+        "description": "Klip tersemat dan video yang dihosting dari komunitas.",
+        "label": "Reddit"
+      },
+      "soundcloud": {
+        "description": "Lagu musik, playlist, dan set DJ.",
+        "label": "SoundCloud"
+      },
+      "tiktok": {
+        "description": "Video format pendek seluler, efek, dan streaming langsung.",
+        "label": "TikTok"
+      },
+      "tumblr": {
+        "description": "Media format pendek kreatif dan edit penggemar.",
+        "label": "Tumblr"
+      },
+      "twitch": {
+        "description": "Streaming langsung gaming, musik, dan IRL serta VOD.",
+        "label": "Twitch"
+      },
+      "twitter": {
+        "description": "Posting timeline, rekaman Spaces, dan siaran.",
+        "label": "X (Twitter)"
+      },
+      "vimeo": {
+        "description": "Hosting video kreator dan bisnis berkualitas tinggi.",
+        "label": "Vimeo"
+      },
+      "youtube": {
+        "description": "Video format panjang dan streaming langsung dari kreator di seluruh dunia.",
+        "label": "YouTube"
+      },
+      "youtubemusic": {
+        "description": "Video musik resmi, album, dan pertunjukan langsung.",
+        "label": "YouTube Music"
+      }
+    },
+    "popularSection": "Platform utama",
+    "viewAll": "Lihat semua situs yang didukung"
+  },
   "subscriptions": {
     "title": "Berlangganan",
     "subtitle": "{{count}} berlangganan{{count, plural, one {} other {}}}",
@@ -596,90 +761,5 @@
       "openDocs": "Buka Dokumentasi RSSHub",
       "hint": "Tidak punya URL feed RSS? Gunakan RSSHub untuk menghasilkan feed RSS untuk YouTube, Twitter, dan ribuan platform lainnya."
     }
-  },
-  "sites": {
-    "homeInlineDescription": "Mendukung {{sites}} dan lainnya.",
-    "moreDescription": "Daftar lengkap yt-dlp terus diperbarui oleh komunitas.",
-    "moreTitle": "Perlu situs lain?",
-    "openFullList": "Buka daftar lengkap situs yang didukung",
-    "pageDescription": "VidBee menggunakan yt-dlp di balik layar untuk mencapai ratusan sumber.",
-    "pageIntro": "Berikut adalah layanan utama yang paling sering diunduh orang.",
-    "pageTitle": "Situs yang Didukung",
-    "popular": {
-      "bandcamp": {
-        "description": "Album artis independen dan rilis komunitas.",
-        "label": "Bandcamp"
-      },
-      "dailymotion": {
-        "description": "Klip berita, olahraga, dan hiburan global.",
-        "label": "Dailymotion"
-      },
-      "facebook": {
-        "description": "Video Feed, Watch, dan Reels dari halaman publik.",
-        "label": "Facebook"
-      },
-      "instagram": {
-        "description": "Konten Feed, Stories, Reels, dan Highlights.",
-        "label": "Instagram"
-      },
-      "kick": {
-        "description": "Streaming langsung dan replay kreator di platform Kick.",
-        "label": "Kick"
-      },
-      "linkedin": {
-        "description": "Pembicaraan profesional, webinar, dan video pembelajaran.",
-        "label": "LinkedIn"
-      },
-      "mixcloud": {
-        "description": "Mix DJ, acara radio, dan audio format panjang.",
-        "label": "Mixcloud"
-      },
-      "niconico": {
-        "description": "Arsip animasi, musik, dan siaran langsung Jepang.",
-        "label": "Niconico"
-      },
-      "pinterest": {
-        "description": "Pin ide, reel cara-cara, dan video inspirasi gaya hidup.",
-        "label": "Pinterest"
-      },
-      "reddit": {
-        "description": "Klip tersemat dan video yang dihosting dari komunitas.",
-        "label": "Reddit"
-      },
-      "soundcloud": {
-        "description": "Lagu musik, playlist, dan set DJ.",
-        "label": "SoundCloud"
-      },
-      "tiktok": {
-        "description": "Video format pendek seluler, efek, dan streaming langsung.",
-        "label": "TikTok"
-      },
-      "tumblr": {
-        "description": "Media format pendek kreatif dan edit penggemar.",
-        "label": "Tumblr"
-      },
-      "twitch": {
-        "description": "Streaming langsung gaming, musik, dan IRL serta VOD.",
-        "label": "Twitch"
-      },
-      "twitter": {
-        "description": "Posting timeline, rekaman Spaces, dan siaran.",
-        "label": "X (Twitter)"
-      },
-      "vimeo": {
-        "description": "Hosting video kreator dan bisnis berkualitas tinggi.",
-        "label": "Vimeo"
-      },
-      "youtube": {
-        "description": "Video format panjang dan streaming langsung dari kreator di seluruh dunia.",
-        "label": "YouTube"
-      },
-      "youtubemusic": {
-        "description": "Video musik resmi, album, dan pertunjukan langsung.",
-        "label": "YouTube Music"
-      }
-    },
-    "popularSection": "Platform utama",
-    "viewAll": "Lihat semua situs yang didukung"
   }
 }

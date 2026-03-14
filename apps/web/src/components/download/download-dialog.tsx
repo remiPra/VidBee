@@ -26,7 +26,15 @@ import {
 	TooltipTrigger,
 } from "@vidbee/ui/components/ui/tooltip";
 import { cn } from "@vidbee/ui/lib/cn";
-import { FolderOpen, List, Loader2, Plus, Rocket, Video } from "lucide-react";
+import {
+	BookOpen,
+	FolderOpen,
+	List,
+	Loader2,
+	Plus,
+	Rocket,
+	Video,
+} from "lucide-react";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -124,6 +132,8 @@ export function DownloadDialog({ onDownloadsChanged }: DownloadDialogProps) {
 		selectedCodec: undefined,
 		selectedFps: undefined,
 	});
+	const [bookGenerating, setBookGenerating] = useState(false);
+	const [_bookJobId, setBookJobId] = useState<string | null>(null);
 
 	const downloadTypeId = useId();
 	const advancedOptionsId = useId();
@@ -501,9 +511,7 @@ export function DownloadDialog({ onDownloadsChanged }: DownloadDialogProps) {
 					.filter((entry) => selectedEntryIds.has(entry.id))
 					.sort((a, b) => a.index - b.index);
 				const selectedIndices = selectedEntries
-					.map(
-						(entry) => entry.index,
-					)
+					.map((entry) => entry.index)
 					.sort((a, b) => a - b);
 
 				if (selectedEntries.length === 0) {
@@ -582,6 +590,35 @@ export function DownloadDialog({ onDownloadsChanged }: DownloadDialogProps) {
 		}
 
 		const type = singleVideoState.activeTab;
+
+		if (type === "transcript") {
+			const targetUrl = videoInfo.webpageUrl || url.trim();
+			if (!targetUrl) {
+				toast.error(t("errors.emptyUrl"));
+				return;
+			}
+			try {
+				await orpcClient.downloads.create({
+					url: targetUrl,
+					type: "transcript",
+					title: singleVideoState.title || videoInfo.title,
+					thumbnail: videoInfo.thumbnail,
+					duration: videoInfo.duration,
+					description: videoInfo.description,
+					uploader: videoInfo.uploader,
+					viewCount: videoInfo.viewCount,
+					tags: videoInfo.tags,
+					settings: readOrpcDownloadSettings(),
+				});
+				await notifyDownloadsChanged();
+				setOpen(false);
+			} catch (startError) {
+				console.error("Failed to start transcript download:", startError);
+				toast.error(t("notifications.downloadFailed"));
+			}
+			return;
+		}
+
 		const selectedFormat =
 			type === "video"
 				? singleVideoState.selectedVideoFormat
@@ -632,6 +669,32 @@ export function DownloadDialog({ onDownloadsChanged }: DownloadDialogProps) {
 		}
 	}, [notifyDownloadsChanged, singleVideoState, t, url, videoInfo]);
 
+	const handleGenerateBook = useCallback(async () => {
+		if (!videoInfo) return;
+		const targetUrl = videoInfo.webpageUrl || url.trim();
+		if (!targetUrl) {
+			toast.error(t("errors.emptyUrl"));
+			return;
+		}
+
+		setBookGenerating(true);
+		try {
+			const result = await orpcClient.book.generate({
+				url: targetUrl,
+				title: singleVideoState.title || videoInfo.title,
+				settings: readOrpcDownloadSettings(),
+			});
+			setBookJobId(result.jobId);
+			toast.success(t("download.bookGenerating"));
+			setOpen(false);
+		} catch (err) {
+			console.error("Failed to start book generation:", err);
+			toast.error(t("download.bookFailed"));
+		} finally {
+			setBookGenerating(false);
+		}
+	}, [singleVideoState, t, url, videoInfo]);
+
 	useEffect(() => {
 		if (!open) {
 			setUrl("");
@@ -666,9 +729,11 @@ export function DownloadDialog({ onDownloadsChanged }: DownloadDialogProps) {
 	);
 
 	const selectedSingleFormat =
-		singleVideoState.activeTab === "video"
-			? singleVideoState.selectedVideoFormat
-			: singleVideoState.selectedAudioFormat;
+		singleVideoState.activeTab === "transcript"
+			? true
+			: singleVideoState.activeTab === "video"
+				? singleVideoState.selectedVideoFormat
+				: singleVideoState.selectedAudioFormat;
 
 	const loadClipboardPreview = useCallback(async () => {
 		if (!navigator.clipboard?.readText) {
@@ -926,14 +991,32 @@ export function DownloadDialog({ onDownloadsChanged }: DownloadDialogProps) {
 							{activeTab === "single" ? (
 								videoInfo || loading ? (
 									!loading && videoInfo ? (
-										<Button
-											disabled={loading || !selectedSingleFormat}
-											onClick={handleSingleVideoDownload}
-										>
-											{singleVideoState.activeTab === "video"
-												? t("download.downloadVideo")
-												: t("download.downloadAudio")}
-										</Button>
+										<>
+											{singleVideoState.activeTab === "transcript" && (
+												<Button
+													disabled={bookGenerating}
+													onClick={handleGenerateBook}
+													variant="outline"
+												>
+													{bookGenerating ? (
+														<Loader2 className="mr-2 h-4 w-4 animate-spin" />
+													) : (
+														<BookOpen className="mr-2 h-4 w-4" />
+													)}
+													{t("download.generateBook")}
+												</Button>
+											)}
+											<Button
+												disabled={loading || !selectedSingleFormat}
+												onClick={handleSingleVideoDownload}
+											>
+												{singleVideoState.activeTab === "video"
+													? t("download.downloadVideo")
+													: singleVideoState.activeTab === "audio"
+														? t("download.downloadAudio")
+														: t("download.transcript")}
+											</Button>
+										</>
 									) : null
 								) : (
 									<Button

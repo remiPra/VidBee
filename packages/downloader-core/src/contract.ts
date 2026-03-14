@@ -1,5 +1,17 @@
 import { oc } from '@orpc/contract'
 import {
+  BookGenerateInputSchema,
+  BookGenerateOutputSchema,
+  BookStatusInputSchema,
+  BookStatusOutputSchema,
+  InfographicGenerateInputSchema,
+  InfographicGenerateOutputSchema,
+  InfographicStatusInputSchema,
+  InfographicStatusOutputSchema,
+  MarkdownGenerateInputSchema,
+  MarkdownGenerateOutputSchema,
+  MarkdownStatusInputSchema,
+  MarkdownStatusOutputSchema,
   CancelDownloadInputSchema,
   CancelDownloadOutputSchema,
   DirectoryListInputSchema,
@@ -64,5 +76,17 @@ export const downloaderContract = {
   settings: {
     get: oc.output(GetWebSettingsOutputSchema),
     set: oc.input(SetWebSettingsInputSchema).output(GetWebSettingsOutputSchema)
+  },
+  book: {
+    generate: oc.input(BookGenerateInputSchema).output(BookGenerateOutputSchema),
+    status: oc.input(BookStatusInputSchema).output(BookStatusOutputSchema)
+  },
+  markdown: {
+    generate: oc.input(MarkdownGenerateInputSchema).output(MarkdownGenerateOutputSchema),
+    status: oc.input(MarkdownStatusInputSchema).output(MarkdownStatusOutputSchema)
+  },
+  infographic: {
+    generate: oc.input(InfographicGenerateInputSchema).output(InfographicGenerateOutputSchema),
+    status: oc.input(InfographicStatusInputSchema).output(InfographicStatusOutputSchema)
   }
 }

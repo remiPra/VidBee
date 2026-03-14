@@ -106,6 +106,30 @@
     "description": "수백 개의 사이트에서 비디오와 오디오 다운로드",
     "title": "VidBee"
   },
+  "book": {
+    "title": "Book Generator",
+    "description": "Transform a YouTube transcript into an illustrated book using AI.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Book title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Book",
+    "generating": "Generating…",
+    "generationStarted": "Book generation started",
+    "generationFailed": "Failed to start book generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your book…",
+    "completed": "Book generated!",
+    "completedMessage": "Your illustrated book has been generated successfully. Pages are saved on the server.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "structuring": "Structuring into concept pages",
+      "verifying": "Verifying completeness",
+      "generatingImages": "Generating page illustrations",
+      "assembling": "Assembling book"
+    }
+  },
   "download": {
     "active": "활성",
     "all": "모두",
@@ -183,6 +207,14 @@
     "unknownQuality": "알 수 없는 품질",
     "unknownSize": "알 수 없는 크기",
     "urlPlaceholder": "https://www.youtube.com/watch?v=...",
+    "transcript": "Transcript",
+    "transcriptDescription": "Download subtitles and captions only (no video or audio)",
+    "generateBook": "Generate Book",
+    "generateBookDescription": "Transform the transcript into an illustrated book (PDF) using AI",
+    "bookGenerating": "Generating book…",
+    "bookCompleted": "Book generated successfully!",
+    "bookFailed": "Book generation failed",
+    "bookProgress": "{{current}}/{{total}} — {{message}}",
     "video": "비디오",
     "videoInfo": "비디오 정보",
     "videoInfoUpdated": "비디오 정보 업데이트됨",
@@ -306,13 +338,61 @@
     },
     "title": "다운로드 기록"
   },
+  "infographic": {
+    "title": "Infographic Generator",
+    "description": "Generate a visual infographic summary from a YouTube video.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Infographic title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Infographic",
+    "generating": "Generating…",
+    "generationStarted": "Infographic generation started",
+    "generationFailed": "Failed to start infographic generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your infographic…",
+    "completed": "Infographic generated!",
+    "completedMessage": "Your infographic summary is ready.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "summarizing": "Summarizing key points",
+      "generatingImage": "Generating infographic image"
+    }
+  },
+  "markdown": {
+    "title": "Markdown Generator",
+    "description": "Transform a YouTube transcript into a clean, corrected Markdown document.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Document title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Markdown",
+    "generating": "Generating…",
+    "generationStarted": "Markdown generation started",
+    "generationFailed": "Failed to start markdown generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your document…",
+    "completed": "Markdown generated!",
+    "completedMessage": "Your corrected Markdown document is ready.",
+    "failed": "Generation failed",
+    "copyMarkdown": "Copy Markdown",
+    "copied": "Copied!",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "generating": "Correcting and structuring"
+    }
+  },
   "menu": {
     "about": "정보",
+    "book": "Book",
     "download": "다운로드",
+    "infographic": "Infographic",
+    "markdown": "Markdown",
     "playlist": "재생목록 다운로드",
+    "preferences": "환경설정",
     "rss": "RSS",
     "subscriptions": "구독",
-    "preferences": "환경설정",
     "supportedSites": "지원되는 사이트",
     "theme": "테마:"
   },
@@ -486,6 +566,91 @@
     },
     "video": "비디오 환경설정"
   },
+  "sites": {
+    "homeInlineDescription": "{{sites}} 및 더 많은 사이트를 지원합니다.",
+    "moreDescription": "완전한 yt-dlp 목록은 커뮤니티에 의해 지속적으로 업데이트됩니다.",
+    "moreTitle": "다른 사이트가 필요하신가요?",
+    "openFullList": "지원되는 모든 사이트 목록 열기",
+    "pageDescription": "VidBee는 수백 개의 소스에 도달하기 위해 yt-dlp를 백그라운드에서 사용합니다.",
+    "pageIntro": "사람들이 가장 자주 다운로드하는 주요 서비스들입니다.",
+    "pageTitle": "지원되는 사이트",
+    "popular": {
+      "bandcamp": {
+        "description": "인디 아티스트 앨범 및 커뮤니티 릴리스.",
+        "label": "Bandcamp"
+      },
+      "dailymotion": {
+        "description": "글로벌 뉴스, 스포츠 및 엔터테인먼트 클립.",
+        "label": "Dailymotion"
+      },
+      "facebook": {
+        "description": "공개 페이지의 피드, Watch 및 Reels 비디오.",
+        "label": "Facebook"
+      },
+      "instagram": {
+        "description": "피드, Stories, Reels 및 Highlights 콘텐츠.",
+        "label": "Instagram"
+      },
+      "kick": {
+        "description": "Kick 플랫폼의 크리에이터 라이브 스트림 및 리플레이.",
+        "label": "Kick"
+      },
+      "linkedin": {
+        "description": "전문 강연, 웨비나 및 학습 비디오.",
+        "label": "LinkedIn"
+      },
+      "mixcloud": {
+        "description": "DJ 믹스, 라디오 쇼 및 롱폼 오디오.",
+        "label": "Mixcloud"
+      },
+      "niconico": {
+        "description": "일본 애니메이션, 음악 및 라이브 방송 아카이브.",
+        "label": "Niconico"
+      },
+      "pinterest": {
+        "description": "아이디어 핀, 하우투 Reels 및 라이프스타일 영감 비디오.",
+        "label": "Pinterest"
+      },
+      "reddit": {
+        "description": "커뮤니티의 임베드 클립 및 호스팅 비디오.",
+        "label": "Reddit"
+      },
+      "soundcloud": {
+        "description": "음악 트랙, 플레이리스트 및 DJ 세트.",
+        "label": "SoundCloud"
+      },
+      "tiktok": {
+        "description": "짧은 모바일 비디오, 효과 및 라이브 스트림.",
+        "label": "TikTok"
+      },
+      "tumblr": {
+        "description": "창의적인 짧은 미디어 및 팬 편집.",
+        "label": "Tumblr"
+      },
+      "twitch": {
+        "description": "게임, 음악 및 IRL 라이브 스트림 및 VOD.",
+        "label": "Twitch"
+      },
+      "twitter": {
+        "description": "타임라인 포스트, Spaces 녹음 및 방송.",
+        "label": "X (Twitter)"
+      },
+      "vimeo": {
+        "description": "크리에이터 및 비즈니스용 고품질 비디오 호스팅.",
+        "label": "Vimeo"
+      },
+      "youtube": {
+        "description": "전 세계 크리에이터의 롱폼 및 라이브스트림 비디오.",
+        "label": "YouTube"
+      },
+      "youtubemusic": {
+        "description": "공식 뮤직 비디오, 앨범 및 라이브 공연.",
+        "label": "YouTube Music"
+      }
+    },
+    "popularSection": "주요 플랫폼",
+    "viewAll": "지원되는 모든 사이트 보기"
+  },
   "subscriptions": {
     "title": "구독",
     "subtitle": "{{count}} 구독{{count, plural, one {} other {s}}}",
@@ -596,90 +761,5 @@
       "openDocs": "RSSHub 문서 열기",
       "hint": "RSS 피드 URL이 없나요? \nRSSHub를 사용하여 YouTube, Twitter 및 기타 수천 개의 플랫폼에 대한 RSS 피드를 생성하세요."
     }
-  },
-  "sites": {
-    "homeInlineDescription": "{{sites}} 및 더 많은 사이트를 지원합니다.",
-    "moreDescription": "완전한 yt-dlp 목록은 커뮤니티에 의해 지속적으로 업데이트됩니다.",
-    "moreTitle": "다른 사이트가 필요하신가요?",
-    "openFullList": "지원되는 모든 사이트 목록 열기",
-    "pageDescription": "VidBee는 수백 개의 소스에 도달하기 위해 yt-dlp를 백그라운드에서 사용합니다.",
-    "pageIntro": "사람들이 가장 자주 다운로드하는 주요 서비스들입니다.",
-    "pageTitle": "지원되는 사이트",
-    "popular": {
-      "bandcamp": {
-        "description": "인디 아티스트 앨범 및 커뮤니티 릴리스.",
-        "label": "Bandcamp"
-      },
-      "dailymotion": {
-        "description": "글로벌 뉴스, 스포츠 및 엔터테인먼트 클립.",
-        "label": "Dailymotion"
-      },
-      "facebook": {
-        "description": "공개 페이지의 피드, Watch 및 Reels 비디오.",
-        "label": "Facebook"
-      },
-      "instagram": {
-        "description": "피드, Stories, Reels 및 Highlights 콘텐츠.",
-        "label": "Instagram"
-      },
-      "kick": {
-        "description": "Kick 플랫폼의 크리에이터 라이브 스트림 및 리플레이.",
-        "label": "Kick"
-      },
-      "linkedin": {
-        "description": "전문 강연, 웨비나 및 학습 비디오.",
-        "label": "LinkedIn"
-      },
-      "mixcloud": {
-        "description": "DJ 믹스, 라디오 쇼 및 롱폼 오디오.",
-        "label": "Mixcloud"
-      },
-      "niconico": {
-        "description": "일본 애니메이션, 음악 및 라이브 방송 아카이브.",
-        "label": "Niconico"
-      },
-      "pinterest": {
-        "description": "아이디어 핀, 하우투 Reels 및 라이프스타일 영감 비디오.",
-        "label": "Pinterest"
-      },
-      "reddit": {
-        "description": "커뮤니티의 임베드 클립 및 호스팅 비디오.",
-        "label": "Reddit"
-      },
-      "soundcloud": {
-        "description": "음악 트랙, 플레이리스트 및 DJ 세트.",
-        "label": "SoundCloud"
-      },
-      "tiktok": {
-        "description": "짧은 모바일 비디오, 효과 및 라이브 스트림.",
-        "label": "TikTok"
-      },
-      "tumblr": {
-        "description": "창의적인 짧은 미디어 및 팬 편집.",
-        "label": "Tumblr"
-      },
-      "twitch": {
-        "description": "게임, 음악 및 IRL 라이브 스트림 및 VOD.",
-        "label": "Twitch"
-      },
-      "twitter": {
-        "description": "타임라인 포스트, Spaces 녹음 및 방송.",
-        "label": "X (Twitter)"
-      },
-      "vimeo": {
-        "description": "크리에이터 및 비즈니스용 고품질 비디오 호스팅.",
-        "label": "Vimeo"
-      },
-      "youtube": {
-        "description": "전 세계 크리에이터의 롱폼 및 라이브스트림 비디오.",
-        "label": "YouTube"
-      },
-      "youtubemusic": {
-        "description": "공식 뮤직 비디오, 앨범 및 라이브 공연.",
-        "label": "YouTube Music"
-      }
-    },
-    "popularSection": "주요 플랫폼",
-    "viewAll": "지원되는 모든 사이트 보기"
   }
 }

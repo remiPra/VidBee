@@ -106,6 +106,30 @@
     "description": "Загружайте видео и аудио с сотен сайтов",
     "title": "VidBee"
   },
+  "book": {
+    "title": "Book Generator",
+    "description": "Transform a YouTube transcript into an illustrated book using AI.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Book title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Book",
+    "generating": "Generating…",
+    "generationStarted": "Book generation started",
+    "generationFailed": "Failed to start book generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your book…",
+    "completed": "Book generated!",
+    "completedMessage": "Your illustrated book has been generated successfully. Pages are saved on the server.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "structuring": "Structuring into concept pages",
+      "verifying": "Verifying completeness",
+      "generatingImages": "Generating page illustrations",
+      "assembling": "Assembling book"
+    }
+  },
   "download": {
     "active": "Активные",
     "all": "Все",
@@ -183,6 +207,14 @@
     "unknownQuality": "Неизвестное качество",
     "unknownSize": "Неизвестный размер",
     "urlPlaceholder": "https://www.youtube.com/watch?v=...",
+    "transcript": "Transcript",
+    "transcriptDescription": "Download subtitles and captions only (no video or audio)",
+    "generateBook": "Generate Book",
+    "generateBookDescription": "Transform the transcript into an illustrated book (PDF) using AI",
+    "bookGenerating": "Generating book…",
+    "bookCompleted": "Book generated successfully!",
+    "bookFailed": "Book generation failed",
+    "bookProgress": "{{current}}/{{total}} — {{message}}",
     "video": "Видео",
     "videoInfo": "Информация о видео",
     "videoInfoUpdated": "Информация о видео обновлена",
@@ -306,13 +338,61 @@
     },
     "title": "История загрузок"
   },
+  "infographic": {
+    "title": "Infographic Generator",
+    "description": "Generate a visual infographic summary from a YouTube video.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Infographic title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Infographic",
+    "generating": "Generating…",
+    "generationStarted": "Infographic generation started",
+    "generationFailed": "Failed to start infographic generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your infographic…",
+    "completed": "Infographic generated!",
+    "completedMessage": "Your infographic summary is ready.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "summarizing": "Summarizing key points",
+      "generatingImage": "Generating infographic image"
+    }
+  },
+  "markdown": {
+    "title": "Markdown Generator",
+    "description": "Transform a YouTube transcript into a clean, corrected Markdown document.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Document title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Markdown",
+    "generating": "Generating…",
+    "generationStarted": "Markdown generation started",
+    "generationFailed": "Failed to start markdown generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your document…",
+    "completed": "Markdown generated!",
+    "completedMessage": "Your corrected Markdown document is ready.",
+    "failed": "Generation failed",
+    "copyMarkdown": "Copy Markdown",
+    "copied": "Copied!",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "generating": "Correcting and structuring"
+    }
+  },
   "menu": {
     "about": "О программе",
+    "book": "Book",
     "download": "Загрузить",
+    "infographic": "Infographic",
+    "markdown": "Markdown",
     "playlist": "Загрузить плейлист",
+    "preferences": "Настройки",
     "rss": "RSS",
     "subscriptions": "Подписки",
-    "preferences": "Настройки",
     "supportedSites": "Поддерживаемые сайты",
     "theme": "Тема:"
   },
@@ -486,6 +566,91 @@
     },
     "video": "Настройки видео"
   },
+  "sites": {
+    "homeInlineDescription": "Поддерживает {{sites}} и другие.",
+    "moreDescription": "Полный список yt-dlp постоянно обновляется сообществом.",
+    "moreTitle": "Нужен другой сайт?",
+    "openFullList": "Открыть полный список поддерживаемых сайтов",
+    "pageDescription": "VidBee использует yt-dlp под капотом для доступа к сотням источников.",
+    "pageIntro": "Вот основные сервисы, с которых люди чаще всего загружают.",
+    "pageTitle": "Поддерживаемые сайты",
+    "popular": {
+      "bandcamp": {
+        "description": "Альбомы независимых артистов и релизы сообщества.",
+        "label": "Bandcamp"
+      },
+      "dailymotion": {
+        "description": "Глобальные новости, спорт и развлекательные клипы.",
+        "label": "Dailymotion"
+      },
+      "facebook": {
+        "description": "Видео из ленты, Watch и Reels с публичных страниц.",
+        "label": "Facebook"
+      },
+      "instagram": {
+        "description": "Контент из ленты, Stories, Reels и Highlights.",
+        "label": "Instagram"
+      },
+      "kick": {
+        "description": "Прямые трансляции и повторы создателей на платформе Kick.",
+        "label": "Kick"
+      },
+      "linkedin": {
+        "description": "Профессиональные выступления, вебинары и обучающие видео.",
+        "label": "LinkedIn"
+      },
+      "mixcloud": {
+        "description": "DJ-миксы, радиошоу и длинные аудиоформаты.",
+        "label": "Mixcloud"
+      },
+      "niconico": {
+        "description": "Японская анимация, музыка и архив прямых трансляций.",
+        "label": "Niconico"
+      },
+      "pinterest": {
+        "description": "Идеи для пинов, обучающие ролики и видео-вдохновения для образа жизни.",
+        "label": "Pinterest"
+      },
+      "reddit": {
+        "description": "Встроенные клипы и размещённые видео из сообществ.",
+        "label": "Reddit"
+      },
+      "soundcloud": {
+        "description": "Музыкальные треки, плейлисты и DJ-сеты.",
+        "label": "SoundCloud"
+      },
+      "tiktok": {
+        "description": "Короткие мобильные видео, эффекты и прямые трансляции.",
+        "label": "TikTok"
+      },
+      "tumblr": {
+        "description": "Креативные короткие медиа и фанатские правки.",
+        "label": "Tumblr"
+      },
+      "twitch": {
+        "description": "Игровые, музыкальные и IRL прямые трансляции и VOD.",
+        "label": "Twitch"
+      },
+      "twitter": {
+        "description": "Посты из ленты, записи Spaces и трансляции.",
+        "label": "X (Twitter)"
+      },
+      "vimeo": {
+        "description": "Высококачественный хостинг видео для создателей и бизнеса.",
+        "label": "Vimeo"
+      },
+      "youtube": {
+        "description": "Длинные видео и прямые трансляции от создателей по всему миру.",
+        "label": "YouTube"
+      },
+      "youtubemusic": {
+        "description": "Официальные музыкальные видео, альбомы и живые выступления.",
+        "label": "YouTube Music"
+      }
+    },
+    "popularSection": "Основные платформы",
+    "viewAll": "Просмотреть все поддерживаемые сайты"
+  },
   "subscriptions": {
     "title": "Подписки",
     "subtitle": "{{count}} подписка{{count, plural, one {} other {}}}",
@@ -596,90 +761,5 @@
       "openDocs": "Открыть документацию RSSHub",
       "hint": "Нет URL RSS-канала? Используйте RSSHub для создания RSS-каналов для YouTube, Twitter и тысяч других платформ."
     }
-  },
-  "sites": {
-    "homeInlineDescription": "Поддерживает {{sites}} и другие.",
-    "moreDescription": "Полный список yt-dlp постоянно обновляется сообществом.",
-    "moreTitle": "Нужен другой сайт?",
-    "openFullList": "Открыть полный список поддерживаемых сайтов",
-    "pageDescription": "VidBee использует yt-dlp под капотом для доступа к сотням источников.",
-    "pageIntro": "Вот основные сервисы, с которых люди чаще всего загружают.",
-    "pageTitle": "Поддерживаемые сайты",
-    "popular": {
-      "bandcamp": {
-        "description": "Альбомы независимых артистов и релизы сообщества.",
-        "label": "Bandcamp"
-      },
-      "dailymotion": {
-        "description": "Глобальные новости, спорт и развлекательные клипы.",
-        "label": "Dailymotion"
-      },
-      "facebook": {
-        "description": "Видео из ленты, Watch и Reels с публичных страниц.",
-        "label": "Facebook"
-      },
-      "instagram": {
-        "description": "Контент из ленты, Stories, Reels и Highlights.",
-        "label": "Instagram"
-      },
-      "kick": {
-        "description": "Прямые трансляции и повторы создателей на платформе Kick.",
-        "label": "Kick"
-      },
-      "linkedin": {
-        "description": "Профессиональные выступления, вебинары и обучающие видео.",
-        "label": "LinkedIn"
-      },
-      "mixcloud": {
-        "description": "DJ-миксы, радиошоу и длинные аудиоформаты.",
-        "label": "Mixcloud"
-      },
-      "niconico": {
-        "description": "Японская анимация, музыка и архив прямых трансляций.",
-        "label": "Niconico"
-      },
-      "pinterest": {
-        "description": "Идеи для пинов, обучающие ролики и видео-вдохновения для образа жизни.",
-        "label": "Pinterest"
-      },
-      "reddit": {
-        "description": "Встроенные клипы и размещённые видео из сообществ.",
-        "label": "Reddit"
-      },
-      "soundcloud": {
-        "description": "Музыкальные треки, плейлисты и DJ-сеты.",
-        "label": "SoundCloud"
-      },
-      "tiktok": {
-        "description": "Короткие мобильные видео, эффекты и прямые трансляции.",
-        "label": "TikTok"
-      },
-      "tumblr": {
-        "description": "Креативные короткие медиа и фанатские правки.",
-        "label": "Tumblr"
-      },
-      "twitch": {
-        "description": "Игровые, музыкальные и IRL прямые трансляции и VOD.",
-        "label": "Twitch"
-      },
-      "twitter": {
-        "description": "Посты из ленты, записи Spaces и трансляции.",
-        "label": "X (Twitter)"
-      },
-      "vimeo": {
-        "description": "Высококачественный хостинг видео для создателей и бизнеса.",
-        "label": "Vimeo"
-      },
-      "youtube": {
-        "description": "Длинные видео и прямые трансляции от создателей по всему миру.",
-        "label": "YouTube"
-      },
-      "youtubemusic": {
-        "description": "Официальные музыкальные видео, альбомы и живые выступления.",
-        "label": "YouTube Music"
-      }
-    },
-    "popularSection": "Основные платформы",
-    "viewAll": "Просмотреть все поддерживаемые сайты"
   }
 }

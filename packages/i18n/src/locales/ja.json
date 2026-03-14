@@ -106,6 +106,30 @@
     "description": "数百のサイトからビデオとオーディオをダウンロード",
     "title": "VidBee"
   },
+  "book": {
+    "title": "Book Generator",
+    "description": "Transform a YouTube transcript into an illustrated book using AI.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Book title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Book",
+    "generating": "Generating…",
+    "generationStarted": "Book generation started",
+    "generationFailed": "Failed to start book generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your book…",
+    "completed": "Book generated!",
+    "completedMessage": "Your illustrated book has been generated successfully. Pages are saved on the server.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "structuring": "Structuring into concept pages",
+      "verifying": "Verifying completeness",
+      "generatingImages": "Generating page illustrations",
+      "assembling": "Assembling book"
+    }
+  },
   "download": {
     "active": "アクティブ",
     "all": "すべて",
@@ -183,6 +207,14 @@
     "unknownQuality": "不明な品質",
     "unknownSize": "不明なサイズ",
     "urlPlaceholder": "https://www.youtube.com/watch?v=...",
+    "transcript": "Transcript",
+    "transcriptDescription": "Download subtitles and captions only (no video or audio)",
+    "generateBook": "Generate Book",
+    "generateBookDescription": "Transform the transcript into an illustrated book (PDF) using AI",
+    "bookGenerating": "Generating book…",
+    "bookCompleted": "Book generated successfully!",
+    "bookFailed": "Book generation failed",
+    "bookProgress": "{{current}}/{{total}} — {{message}}",
     "video": "ビデオ",
     "videoInfo": "ビデオ情報",
     "videoInfoUpdated": "ビデオ情報が更新されました",
@@ -306,13 +338,61 @@
     },
     "title": "ダウンロード履歴"
   },
+  "infographic": {
+    "title": "Infographic Generator",
+    "description": "Generate a visual infographic summary from a YouTube video.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Infographic title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Infographic",
+    "generating": "Generating…",
+    "generationStarted": "Infographic generation started",
+    "generationFailed": "Failed to start infographic generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your infographic…",
+    "completed": "Infographic generated!",
+    "completedMessage": "Your infographic summary is ready.",
+    "failed": "Generation failed",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "summarizing": "Summarizing key points",
+      "generatingImage": "Generating infographic image"
+    }
+  },
+  "markdown": {
+    "title": "Markdown Generator",
+    "description": "Transform a YouTube transcript into a clean, corrected Markdown document.",
+    "urlLabel": "YouTube URL",
+    "titleLabel": "Document title (optional)",
+    "titlePlaceholder": "Auto-detected from video",
+    "generate": "Generate Markdown",
+    "generating": "Generating…",
+    "generationStarted": "Markdown generation started",
+    "generationFailed": "Failed to start markdown generation",
+    "starting": "Starting…",
+    "inProgress": "Generating your document…",
+    "completed": "Markdown generated!",
+    "completedMessage": "Your corrected Markdown document is ready.",
+    "failed": "Generation failed",
+    "copyMarkdown": "Copy Markdown",
+    "copied": "Copied!",
+    "steps": {
+      "pending": "Initializing…",
+      "downloadingTranscript": "Downloading transcript",
+      "generating": "Correcting and structuring"
+    }
+  },
   "menu": {
     "about": "について",
+    "book": "Book",
     "download": "ダウンロード",
+    "infographic": "Infographic",
+    "markdown": "Markdown",
     "playlist": "プレイリストをダウンロード",
+    "preferences": "設定",
     "rss": "RSS",
     "subscriptions": "定期購入",
-    "preferences": "設定",
     "supportedSites": "サポートされているサイト",
     "theme": "テーマ："
   },
@@ -486,6 +566,91 @@
     },
     "video": "ビデオ設定"
   },
+  "sites": {
+    "homeInlineDescription": "{{sites}}およびその他のサイトをサポートしています。",
+    "moreDescription": "完全なyt-dlpリストはコミュニティによって継続的に更新されています。",
+    "moreTitle": "他のサイトが必要ですか？",
+    "openFullList": "サポートされているすべてのサイトリストを開く",
+    "pageDescription": "VidBeeは数百のソースに到達するためにyt-dlpをバックグラウンドで使用します。",
+    "pageIntro": "人々が最も頻繁にダウンロードする主要サービスです。",
+    "pageTitle": "サポートされているサイト",
+    "popular": {
+      "bandcamp": {
+        "description": "インディペンデントアーティストのアルバムとコミュニティリリース。",
+        "label": "Bandcamp"
+      },
+      "dailymotion": {
+        "description": "グローバルニュース、スポーツ、エンターテイメントクリップ。",
+        "label": "Dailymotion"
+      },
+      "facebook": {
+        "description": "パブリックページからのフィード、Watch、Reels動画。",
+        "label": "Facebook"
+      },
+      "instagram": {
+        "description": "フィード、Stories、Reels、ハイライトコンテンツ。",
+        "label": "Instagram"
+      },
+      "kick": {
+        "description": "Kickプラットフォームでのクリエイターライブストリームとリプレイ。",
+        "label": "Kick"
+      },
+      "linkedin": {
+        "description": "プロフェッショナルトーク、ウェビナー、学習動画。",
+        "label": "LinkedIn"
+      },
+      "mixcloud": {
+        "description": "DJミックス、ラジオ番組、ロングフォームオーディオ。",
+        "label": "Mixcloud"
+      },
+      "niconico": {
+        "description": "日本のアニメーション、音楽、ライブ放送アーカイブ。",
+        "label": "Niconico"
+      },
+      "pinterest": {
+        "description": "アイデアピン、ハウツーReels、ライフスタイルインスピレーション動画。",
+        "label": "Pinterest"
+      },
+      "reddit": {
+        "description": "コミュニティからの埋め込みクリップとホスト動画。",
+        "label": "Reddit"
+      },
+      "soundcloud": {
+        "description": "音楽トラック、プレイリスト、DJセット。",
+        "label": "SoundCloud"
+      },
+      "tiktok": {
+        "description": "ショートフォームモバイル動画、エフェクト、ライブストリーム。",
+        "label": "TikTok"
+      },
+      "tumblr": {
+        "description": "クリエイティブショートフォームメディアとファン編集。",
+        "label": "Tumblr"
+      },
+      "twitch": {
+        "description": "ゲーミング、音楽、IRLライブストリームとVOD。",
+        "label": "Twitch"
+      },
+      "twitter": {
+        "description": "タイムラインポスト、Spaces録音、放送。",
+        "label": "X (Twitter)"
+      },
+      "vimeo": {
+        "description": "クリエイターとビジネス向け高品質動画ホスティング。",
+        "label": "Vimeo"
+      },
+      "youtube": {
+        "description": "世界中のクリエイターからのロングフォームとライブストリーム動画。",
+        "label": "YouTube"
+      },
+      "youtubemusic": {
+        "description": "公式ミュージックビデオ、アルバム、ライブパフォーマンス。",
+        "label": "YouTube Music"
+      }
+    },
+    "popularSection": "主要プラットフォーム",
+    "viewAll": "サポートされているすべてのサイトを表示"
+  },
   "subscriptions": {
     "title": "定期購入",
     "subtitle": "{{count}} 件のサブスクリプション{{count、複数、one {} other {s}}}",
@@ -596,90 +761,5 @@
       "openDocs": "RSSHub ドキュメントを開く",
       "hint": "RSS フィード URL をお持ちでない場合は、 \nRSSHub を使用して、YouTube、Twitter、その他数千のプラットフォーム用の RSS フィードを生成します。"
     }
-  },
-  "sites": {
-    "homeInlineDescription": "{{sites}}およびその他のサイトをサポートしています。",
-    "moreDescription": "完全なyt-dlpリストはコミュニティによって継続的に更新されています。",
-    "moreTitle": "他のサイトが必要ですか？",
-    "openFullList": "サポートされているすべてのサイトリストを開く",
-    "pageDescription": "VidBeeは数百のソースに到達するためにyt-dlpをバックグラウンドで使用します。",
-    "pageIntro": "人々が最も頻繁にダウンロードする主要サービスです。",
-    "pageTitle": "サポートされているサイト",
-    "popular": {
-      "bandcamp": {
-        "description": "インディペンデントアーティストのアルバムとコミュニティリリース。",
-        "label": "Bandcamp"
-      },
-      "dailymotion": {
-        "description": "グローバルニュース、スポーツ、エンターテイメントクリップ。",
-        "label": "Dailymotion"
-      },
-      "facebook": {
-        "description": "パブリックページからのフィード、Watch、Reels動画。",
-        "label": "Facebook"
-      },
-      "instagram": {
-        "description": "フィード、Stories、Reels、ハイライトコンテンツ。",
-        "label": "Instagram"
-      },
-      "kick": {
-        "description": "Kickプラットフォームでのクリエイターライブストリームとリプレイ。",
-        "label": "Kick"
-      },
-      "linkedin": {
-        "description": "プロフェッショナルトーク、ウェビナー、学習動画。",
-        "label": "LinkedIn"
-      },
-      "mixcloud": {
-        "description": "DJミックス、ラジオ番組、ロングフォームオーディオ。",
-        "label": "Mixcloud"
-      },
-      "niconico": {
-        "description": "日本のアニメーション、音楽、ライブ放送アーカイブ。",
-        "label": "Niconico"
-      },
-      "pinterest": {
-        "description": "アイデアピン、ハウツーReels、ライフスタイルインスピレーション動画。",
-        "label": "Pinterest"
-      },
-      "reddit": {
-        "description": "コミュニティからの埋め込みクリップとホスト動画。",
-        "label": "Reddit"
-      },
-      "soundcloud": {
-        "description": "音楽トラック、プレイリスト、DJセット。",
-        "label": "SoundCloud"
-      },
-      "tiktok": {
-        "description": "ショートフォームモバイル動画、エフェクト、ライブストリーム。",
-        "label": "TikTok"
-      },
-      "tumblr": {
-        "description": "クリエイティブショートフォームメディアとファン編集。",
-        "label": "Tumblr"
-      },
-      "twitch": {
-        "description": "ゲーミング、音楽、IRLライブストリームとVOD。",
-        "label": "Twitch"
-      },
-      "twitter": {
-        "description": "タイムラインポスト、Spaces録音、放送。",
-        "label": "X (Twitter)"
-      },
-      "vimeo": {
-        "description": "クリエイターとビジネス向け高品質動画ホスティング。",
-        "label": "Vimeo"
-      },
-      "youtube": {
-        "description": "世界中のクリエイターからのロングフォームとライブストリーム動画。",
-        "label": "YouTube"
-      },
-      "youtubemusic": {
-        "description": "公式ミュージックビデオ、アルバム、ライブパフォーマンス。",
-        "label": "YouTube Music"
-      }
-    },
-    "popularSection": "主要プラットフォーム",
-    "viewAll": "サポートされているすべてのサイトを表示"
   }
 }
